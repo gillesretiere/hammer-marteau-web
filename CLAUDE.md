@@ -33,6 +33,7 @@ Ce fichier passe le relais entre sessions. Il résume comment Gilles travaille, 
 ## Envoi sur le serveur
 
 - `npm run deploy:test` fait une simulation, `npm run deploy` envoie (`scripts/envoyer.sh`). Les deux reconstruisent le site, puis copient `build/` dans `/var/www/html` par SFTP avec lftp.
+- **Envoyer depuis une branche qui contient tout `main`.** L'envoi remplace les pages du serveur par celles de la branche en cours. Le 30 novembre, le badge « Télécharger dans l'App Store » est arrivé sur `main` (commit 52370b4) après le départ de `refonte/lot-c` : intégrer `main` dans la branche (`git merge main`) avant tout envoi, sinon « Bientôt sur l'App Store » revient en ligne. Vérifier avec `git merge-base --is-ancestor origin/main HEAD`.
 - **Jamais d'effacement automatique** (pas de `--delete`) : le serveur garde des fichiers qui ne sont pas dans le dépôt, les livrets dans `/assets/livrets/` et les vidéos dans `/assets/video/` (au singulier). Le ménage se fait à la main, fichier par fichier, avec l'accord de Gilles.
 - Connexion : `gre@vps-993f2b9f.vps.ovh.net` avec la clé `~/.ssh/id_ed25519_hammer`, déclarée dans `~/.ssh/config`. Le dossier `/var/www/html` appartient à `gre:www-data`.
 - rsync est introuvable sur le serveur (apt cassé, Debian 11 sans support) : c'est pour ça qu'on passe par lftp. Le message « post-quantum » au moment de la connexion est sans effet.
