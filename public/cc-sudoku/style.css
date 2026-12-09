@@ -46,7 +46,9 @@ footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--trait)
 .presentation header img { width: 88px; height: 88px; border-radius: 20px; }
 .presentation h1 { font-size: 34px; }
 .promesse { font-size: 21px; line-height: 1.45; margin: 0 0 20px; text-wrap: balance; }
-.disponible { display: inline-block; padding: 10px 18px; border-radius: 12px; background: var(--encre); color: var(--fond); font-weight: 600; font-size: 15px; text-decoration: none; }
+/* Badge officiel d'Apple, servi depuis le site : aucun appel à un autre service */
+.app-store { display: inline-block; line-height: 0; }
+.app-store img { height: 54px; width: auto; }
 .captures { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 28px -16px 8px; padding: 4px 16px 12px; }
 .captures figure { flex: 0 0 min(62%, 240px); margin: 0; scroll-snap-align: start; }
 .captures img { width: 100%; height: auto; display: block; border-radius: 18px; border: 1px solid var(--trait); }
