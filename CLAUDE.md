@@ -62,5 +62,4 @@ Ce fichier passe le relais entre sessions. Il résume comment Gilles travaille, 
 - HM-17 : pré-rendu des pages React, pour le référencement et les aperçus de lien. À cadrer.
 - HM-30 : version anglaise. À cadrer.
 - HM-26 : recherche dans le blog, plus tard.
-- En attente de Gilles : validations (HM-2, HM-11, HM-18, HM-20, HM-28), réécriture de l'article, suppression de la branche `refactoring-claude` (HM-16). Les branches `refonte/lot-a` et `refonte/lot-b`, déjà fusionnées, pourront partir en même temps. Le projet « hammer-marteau-web » sur Claude Code web, créé par erreur avec `/send-to-project` le 9 décembre : à garder ou à supprimer.
-- La présentation de la page Blog parle encore d'« inclusion en santé numérique » : à revoir avec Gilles.
+- En attente de Gilles : validations (HM-2, HM-11, HM-18, HM-20, HM-28), réécriture de l'article, suppression de la branche `refactoring-claude` (HM-16). Les branches `refonte/lot-a` et `refonte/lot-b`, déjà fusionnées, pourront partir en même temps.- La présentation de la page Blog parle encore d'« inclusion en santé numérique » : à revoir avec Gilles.
