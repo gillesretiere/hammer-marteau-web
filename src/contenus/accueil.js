@@ -4,7 +4,7 @@
 //   - phrase : une seule phrase, en taille de sous-titre, qui remplace les trois autres.
 // image : chemin dans public/ ; vide, une case grise tient la place.
 const accueil = {
-  lieu: 'Micro-agence',
+  lieu: 'Studio indépendant',
   titre: 'Expression numérique',
   sousTitre: 'Design et fonctionnalité.',
   texte: "Hammer & Marteau conçoit et développe des applications de bout en bout. Nous transformons une idée en un produit stylé et fonctionnel. Notre approche se veut originale et consiste à concilier la logique numérique et une part d'illogisme romantique.",
