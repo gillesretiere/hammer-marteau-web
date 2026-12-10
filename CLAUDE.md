@@ -4,12 +4,12 @@ Ce fichier passe le relais entre sessions. Il résume comment Gilles travaille, 
 
 ## Avec Gilles
 
-- On travaille en français, en le tutoyant. Le site lui-même emploie un ton neutre, sans « je » ni « tu ».
+- On travaille en français, en le tutoyant. Le site lui-même vouvoie le lecteur par défaut (« you » en anglais), sans « je » (charte.md, 10 décembre).
 - **Gilles décide tout ce qui est publié.** Les textes du site sont les siens : on propose, il choisit et réécrit.
 - **Pas de commit, de push ni d'envoi sur le serveur sans son accord explicite**, à chaque fois. Un accord donné une fois ne vaut pas pour la suite.
 - **Ne pas modifier le serveur** (paquets, droits, configuration) : on lui donne la commande et il la lance lui-même. Lire le serveur reste permis.
 - Il aime être contredit sur les choix risqués : dis ton désaccord, avec la raison, puis applique sa décision.
-- Positionnement : « Micro-agence ». Pas « agence IA », pas centré sur la santé. « Expression numérique » est le slogan.
+- Positionnement : « Hammer & Marteau est un studio indépendant. Il conçoit et fabrique des jeux et des applications numériques. » (10 décembre, remplace « Micro-agence »). Pas « agence IA », pas centré sur la santé. « Expression numérique » est le slogan.
 
 ## Organisation
 
@@ -49,7 +49,8 @@ Ce fichier passe le relais entre sessions. Il résume comment Gilles travaille, 
 
 ## Décisions prises
 
-- Couleurs, polices et logo en place : relevé complet dans `docs/identite-visuelle.md`. Les décisions ci-dessous restent valables tant que le skill `identite-de-marque` ne les change pas.
+- **Charte du site : `charte.md`**, copie de travail du design system de Direction (fichiers dans `docs/design-system/`, jetons dans `src/styles/tokens.css`, pas encore branchés). En cas d'écart, le design system fait foi. Elle prévoit le vermillon à la place de l'orange, Source Serif 4 à la place d'Artifex, le logo v2 et le thème « lecture » du blog : rien de tout ça n'est encore appliqué au code.
+- Couleurs, polices et logo en place aujourd'hui : relevé dans `docs/identite-visuelle.md` (9 décembre). Les décisions ci-dessous décrivent le site en ligne, jusqu'à l'application de la charte.
 - Accent orange : `#D9480F` en thème clair, le même orange que l'app CC Sudoku ; `#FF7A45` en thème sombre (HM-4). Contraste de 4,1:1 : à revoir si du texte courant passe en orange.
 - Polices : Articulat CF et Artifex CF, servies par Adobe Fonts. La licence interdit de les héberger soi-même, sauf achat chez Connary Fagen (HM-15). Le site n'appelle aucun autre service.
 - Image du hero : image Magnific (gratuite), créditée « Image : Magnific. » dans les mentions légales. À remplacer le jour où une image propre à Hammer & Marteau existe.
