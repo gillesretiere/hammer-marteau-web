@@ -1,4 +1,12 @@
 import { Link } from 'react-router-dom';
+import Tag from './Tag';
+
+// Étiquettes d'un projet, en bleu de Prusse (charte.md : le bleu porte l'information).
+const Etiquettes = ({ tags = [] }) => (
+  <ul className="mt-auto flex flex-wrap gap-1.5 pt-2" aria-label="Étiquettes">
+    {tags.map((t) => <li key={t}><Tag>{t}</Tag></li>)}
+  </ul>
+);
 
 // Lien d'un projet : une fiche Markdown (slug) ou une page statique (url).
 const ProjectLink = ({ project, className, children }) =>
@@ -37,7 +45,7 @@ const Cases = ({ projects }) => (
             {p.year && <span className="text-sm tabular-nums text-ink-soft">{p.year}</span>}
           </div>
           <p className="text-[15px] leading-relaxed text-ink-soft">{p.description}</p>
-          <p className="mt-auto pt-2 text-xs uppercase tracking-[0.08em] text-ink-soft">{p.tags.join(' · ')}</p>
+          <Etiquettes tags={p.tags} />
         </div>
         <Soulignement />
       </ProjectLink>
@@ -61,7 +69,7 @@ const IndexLarge = ({ projects }) => (
             {p.year && <span className="text-sm tabular-nums text-ink-soft">{p.year}</span>}
           </div>
           <p className="max-w-xl text-[15px] leading-relaxed text-ink-soft">{p.description}</p>
-          <p className="mt-auto pt-2 text-xs uppercase tracking-[0.08em] text-ink-soft">{p.tags.join(' · ')}</p>
+          <Etiquettes tags={p.tags} />
         </div>
         <Soulignement />
       </ProjectLink>

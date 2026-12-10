@@ -22,7 +22,9 @@ const ImageHero = ({ src, alt = '', position = '50% 50%', className = '' }) =>
   );
 
 // Tailles du hero : la phrase seule prend la taille du sous-titre.
-const tailleTitre = 'font-primary text-[clamp(2.4rem,7vw,5rem)] font-semibold leading-[1] tracking-[-0.03em] text-ink text-balance';
+// -ml-[0.04em] : alignement optique. À cette taille, l'approche de la première lettre la pousse
+// vers la droite ; le titre recule d'autant pour s'aligner sur le petit texte au-dessus.
+const tailleTitre = 'font-primary -ml-[0.04em] text-[clamp(2.4rem,7vw,5rem)] font-semibold leading-[1] tracking-[-0.03em] text-ink text-balance';
 const tailleSousTitre = 'font-primary text-[clamp(1.25rem,2.6vw,1.9rem)] font-normal leading-snug text-ink text-balance';
 
 // Textes : titre (h1), sous-titre (h2), texte ; ou une phrase seule.

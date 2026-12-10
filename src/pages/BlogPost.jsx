@@ -28,7 +28,10 @@ const BlogPost = () => {
 
   if (posts && !post) return <NotFound />;
 
+  // Thème « lecture » (charte.md) : papier crème et encre brune sur toute la largeur de l'article,
+  // en thème clair seulement (styles/tokens.css). En sombre, l'article suit le thème sombre commun.
   return (
+    <div data-theme="lecture" className="bg-paper text-ink">
     <Container>
       <title>{titre(post?.title || 'Blog')}</title>
       <div className="pt-8">
@@ -67,6 +70,7 @@ const BlogPost = () => {
         </div>
       )}
     </Container>
+    </div>
   );
 };
 

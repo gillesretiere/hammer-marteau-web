@@ -1,0 +1,230 @@
+/* Hammer & Marteau — generated from tokens.json */
+/* Copie du design system (docs/design-system/), avec trois adaptations au site (10 décembre) :
+   - thème sombre sur la classe .dark, que pose useTheme.jsx d'après le réglage de l'appareil
+     ou le bouton de l'en-tête (au lieu de [data-theme="dark"]) ;
+   - --font-sans en Articulat CF (Adobe Fonts), au lieu de Hanken Grotesk réservée aux supports hors site ;
+   - thème « lecture » en thème clair seulement : en sombre, les articles suivent le thème sombre commun.
+   À reporter si le design system est de nouveau exporté. */
+:root, [data-theme="light"] {
+  --paper: var(--pierre-50); /* Fond de page (papier). Sombre : #16181C, comme le site. Lecture : papier crème du blog (243, 238, 230). */
+  --paper-2: var(--pierre-100); /* Fond secondaire : cartes, surfaces, fond des tableaux (remplace le bleu hérité). Lecture : fond secondaire du blog. */
+  --ink: var(--pierre-900); /* Texte courant (encre). 16,3:1 sur paper en clair, 14,5:1 en sombre. Lecture : encre brune, 13,3:1 sur le papier crème. */
+  --ink-soft: var(--pierre-600); /* Texte secondaire, légendes. 6,2:1 sur paper en clair, 6,7:1 en sombre. Lecture : texte secondaire, 5,7:1. */
+  --rule: var(--pierre-200); /* Filet fin entre les éléments (1 px). Décoratif, jamais seul porteur d’information. Lecture : filet fin. */
+  --rule-strong: var(--pierre-900); /* Filet fort entre les sections (2 px), sous l’en-tête. Lecture : filet fort. */
+  --accent: var(--vermillon-600); /* Vermillon d’action : boutons principaux, focus, filet des citations. 5,0:1 sur paper en clair, 6,7:1 en sombre. */
+  --accent-text: var(--vermillon-700); /* Liens et texte en vermillon. 7,1:1 en clair, 9,5:1 en sombre. */
+  --on-accent: #ffffff; /* Texte sur un fond accent. Blanc sur vermillon 600 : 5,3:1 ; encre sombre sur vermillon 400 : 6,7:1. */
+  --accent-soft: var(--vermillon-50); /* Fond teinté vermillon (mise en avant discrète). Texte dessus : accent-text en clair, vermillon-200 en sombre. */
+  --secondary: var(--prusse-600); /* Bleu de Prusse : étiquettes, encadrés d’information, icônes secondaires. */
+  --secondary-text: var(--prusse-800); /* Texte sur secondary-soft. 8,2:1 en clair, 9,5:1 en sombre. */
+  --secondary-soft: var(--prusse-100); /* Fond des étiquettes et des encadrés d’information. */
+  --success: var(--vert-700); /* Texte et icône de succès. */
+  --success-soft: var(--vert-50); /* Fond d’un message de succès. */
+  --warning: var(--ocre-700); /* Texte et icône d’avertissement. */
+  --warning-soft: var(--ocre-50); /* Fond d’un avertissement. */
+  --danger: var(--carmin-700); /* Texte et icône d’erreur. Jamais la couleur seule. */
+  --danger-soft: var(--carmin-50); /* Fond d’un message d’erreur. */
+  --focus: var(--vermillon-600); /* Contour de focus clavier, 2 px, décalé de 2 px. */
+  --vermillon-50: #fef4f2; /* Vermillon, couleur primaire. Pas 50 : fonds teintés. Contraste sur le papier : 1,03:1. */
+  --vermillon-100: #fee7e2; /* Vermillon, couleur primaire. Pas 100 : fonds teintés. Contraste sur le papier : 1,13:1. */
+  --vermillon-200: #fecec3; /* Vermillon, couleur primaire. Pas 200 : filets, bordures légères. Contraste sur le papier : 1,35:1. */
+  --vermillon-300: #ffa795; /* Vermillon, couleur primaire. Pas 300 : éléments graphiques ; texte en thème sombre. Contraste sur le papier : 1,79:1. */
+  --vermillon-400: #f97961; /* Vermillon, couleur primaire. Pas 400 : éléments graphiques ; texte en thème sombre. Contraste sur le papier : 2,53:1. */
+  --vermillon-500: #e2563d; /* Vermillon, couleur primaire. Pas 500 : graphismes, survols. Contraste sur le papier : 3,57:1. */
+  --vermillon-600: #c53a22; /* Vermillon, couleur primaire. Pas 600 : boutons, accents, icônes. Contraste sur le papier : 5,02:1. */
+  --vermillon-700: #a22812; /* Vermillon, couleur primaire. Pas 700 : texte en couleur sur fond clair. Contraste sur le papier : 7,05:1. */
+  --vermillon-800: #7d1c0b; /* Vermillon, couleur primaire. Pas 800 : texte en couleur sur fond clair. Contraste sur le papier : 9,84:1. */
+  --vermillon-900: #5b1105; /* Vermillon, couleur primaire. Pas 900 : texte en couleur sur fond clair. Contraste sur le papier : 13,16:1. */
+  --prusse-50: #f2f7fe; /* Bleu de Prusse, couleur secondaire et information. Pas 50 : fonds teintés. Contraste sur le papier : 1,03:1. */
+  --prusse-100: #e2eeff; /* Bleu de Prusse, couleur secondaire et information. Pas 100 : fonds teintés. Contraste sur le papier : 1,12:1. */
+  --prusse-200: #c3ddff; /* Bleu de Prusse, couleur secondaire et information. Pas 200 : filets, bordures légères. Contraste sur le papier : 1,33:1. */
+  --prusse-300: #9cc4f7; /* Bleu de Prusse, couleur secondaire et information. Pas 300 : éléments graphiques ; texte en thème sombre. Contraste sur le papier : 1,72:1. */
+  --prusse-400: #75a7e7; /* Bleu de Prusse, couleur secondaire et information. Pas 400 : éléments graphiques ; texte en thème sombre. Contraste sur le papier : 2,38:1. */
+  --prusse-500: #568dd2; /* Bleu de Prusse, couleur secondaire et information. Pas 500 : graphismes, survols. Contraste sur le papier : 3,27:1. */
+  --prusse-600: #3d73b6; /* Bleu de Prusse, couleur secondaire et information. Pas 600 : boutons, accents, icônes. Contraste sur le papier : 4,64:1. */
+  --prusse-700: #2c5c96; /* Bleu de Prusse, couleur secondaire et information. Pas 700 : texte en couleur sur fond clair. Contraste sur le papier : 6,53:1. */
+  --prusse-800: #204674; /* Bleu de Prusse, couleur secondaire et information. Pas 800 : texte en couleur sur fond clair. Contraste sur le papier : 9,18:1. */
+  --prusse-900: #143154; /* Bleu de Prusse, couleur secondaire et information. Pas 900 : texte en couleur sur fond clair. Contraste sur le papier : 12,58:1. */
+  --pierre-50: #fafaf8; /* Pierre, neutre : du papier (50) à l’encre (900). Pas 50 : fonds teintés. Contraste sur le papier : 1,0:1. */
+  --pierre-100: #f1f1ec; /* Pierre, neutre : du papier (50) à l’encre (900). Pas 100 : fonds teintés. Contraste sur le papier : 1,08:1. */
+  --pierre-200: #d6d6d0; /* Pierre, neutre : du papier (50) à l’encre (900). Pas 200 : filets, bordures légères. Contraste sur le papier : 1,4:1. */
+  --pierre-300: #bebeba; /* Pierre, neutre : du papier (50) à l’encre (900). Pas 300 : éléments graphiques ; texte en thème sombre. Contraste sur le papier : 1,78:1. */
+  --pierre-400: #999993; /* Pierre, neutre : du papier (50) à l’encre (900). Pas 400 : éléments graphiques ; texte en thème sombre. Contraste sur le papier : 2,74:1. */
+  --pierre-500: #8a8a83; /* Pierre, neutre : du papier (50) à l’encre (900). Pas 500 : graphismes, survols. Contraste sur le papier : 3,32:1. */
+  --pierre-600: #5e5e58; /* Pierre, neutre : du papier (50) à l’encre (900). Pas 600 : boutons, accents, icônes. Contraste sur le papier : 6,24:1. */
+  --pierre-700: #484844; /* Pierre, neutre : du papier (50) à l’encre (900). Pas 700 : texte en couleur sur fond clair. Contraste sur le papier : 8,79:1. */
+  --pierre-800: #2e2e2c; /* Pierre, neutre : du papier (50) à l’encre (900). Pas 800 : texte en couleur sur fond clair. Contraste sur le papier : 13,02:1. */
+  --pierre-900: #1c1c1c; /* Pierre, neutre : du papier (50) à l’encre (900). Pas 900 : texte en couleur sur fond clair. Contraste sur le papier : 16,31:1. */
+  --vert-50: #f0faf2; /* Vert, état de succès. Pas 50 : fonds teintés. Contraste sur le papier : 1,02:1. */
+  --vert-100: #dff3e2; /* Vert, état de succès. Pas 100 : fonds teintés. Contraste sur le papier : 1,11:1. */
+  --vert-200: #c2e5c8; /* Vert, état de succès. Pas 200 : filets, bordures légères. Contraste sur le papier : 1,31:1. */
+  --vert-300: #9ad1a4; /* Vert, état de succès. Pas 300 : éléments graphiques ; texte en thème sombre. Contraste sur le papier : 1,67:1. */
+  --vert-400: #71b880; /* Vert, état de succès. Pas 400 : éléments graphiques ; texte en thème sombre. Contraste sur le papier : 2,27:1. */
+  --vert-500: #4e9f63; /* Vert, état de succès. Pas 500 : graphismes, survols. Contraste sur le papier : 3,11:1. */
+  --vert-600: #33854a; /* Vert, état de succès. Pas 600 : boutons, accents, icônes. Contraste sur le papier : 4,37:1. */
+  --vert-700: #226b38; /* Vert, état de succès. Pas 700 : texte en couleur sur fond clair. Contraste sur le papier : 6,22:1. */
+  --vert-800: #18522a; /* Vert, état de succès. Pas 800 : texte en couleur sur fond clair. Contraste sur le papier : 8,82:1. */
+  --vert-900: #0e3a1c; /* Vert, état de succès. Pas 900 : texte en couleur sur fond clair. Contraste sur le papier : 12,25:1. */
+  --ocre-50: #fdf6ec; /* Ocre jaune, état d’avertissement. Pas 50 : fonds teintés. Contraste sur le papier : 1,03:1. */
+  --ocre-100: #faead5; /* Ocre jaune, état d’avertissement. Pas 100 : fonds teintés. Contraste sur le papier : 1,13:1. */
+  --ocre-200: #f2d6b0; /* Ocre jaune, état d’avertissement. Pas 200 : filets, bordures légères. Contraste sur le papier : 1,34:1. */
+  --ocre-300: #e4b97d; /* Ocre jaune, état d’avertissement. Pas 300 : éléments graphiques ; texte en thème sombre. Contraste sur le papier : 1,74:1. */
+  --ocre-400: #cf9948; /* Ocre jaune, état d’avertissement. Pas 400 : éléments graphiques ; texte en thème sombre. Contraste sur le papier : 2,42:1. */
+  --ocre-500: #b87d10; /* Ocre jaune, état d’avertissement. Pas 500 : graphismes, survols. Contraste sur le papier : 3,36:1. */
+  --ocre-600: #986600; /* Ocre jaune, état d’avertissement. Pas 600 : boutons, accents, icônes. Contraste sur le papier : 4,74:1. */
+  --ocre-700: #7b5100; /* Ocre jaune, état d’avertissement. Pas 700 : texte en couleur sur fond clair. Contraste sur le papier : 6,66:1. */
+  --ocre-800: #5e3e01; /* Ocre jaune, état d’avertissement. Pas 800 : texte en couleur sur fond clair. Contraste sur le papier : 9,28:1. */
+  --ocre-900: #432b01; /* Ocre jaune, état d’avertissement. Pas 900 : texte en couleur sur fond clair. Contraste sur le papier : 12,68:1. */
+  --carmin-50: #fef4f4; /* Carmin, état d’erreur. Toujours avec une icône et un message. Pas 50 : fonds teintés. Contraste sur le papier : 1,03:1. */
+  --carmin-100: #fee6e7; /* Carmin, état d’erreur. Toujours avec une icône et un message. Pas 100 : fonds teintés. Contraste sur le papier : 1,14:1. */
+  --carmin-200: #fecccf; /* Carmin, état d’erreur. Toujours avec une icône et un message. Pas 200 : filets, bordures légères. Contraste sur le papier : 1,36:1. */
+  --carmin-300: #fea4ab; /* Carmin, état d’erreur. Toujours avec une icône et un message. Pas 300 : éléments graphiques ; texte en thème sombre. Contraste sur le papier : 1,81:1. */
+  --carmin-400: #f57885; /* Carmin, état d’erreur. Toujours avec une icône et un message. Pas 400 : éléments graphiques ; texte en thème sombre. Contraste sur le papier : 2,54:1. */
+  --carmin-500: #de5669; /* Carmin, état d’erreur. Toujours avec une icône et un message. Pas 500 : graphismes, survols. Contraste sur le papier : 3,56:1. */
+  --carmin-600: #c03a51; /* Carmin, état d’erreur. Toujours avec une icône et un message. Pas 600 : boutons, accents, icônes. Contraste sur le papier : 5,07:1. */
+  --carmin-700: #9e283e; /* Carmin, état d’erreur. Toujours avec une icône et un message. Pas 700 : texte en couleur sur fond clair. Contraste sur le papier : 7,11:1. */
+  --carmin-800: #7a1d2e; /* Carmin, état d’erreur. Toujours avec une icône et un message. Pas 800 : texte en couleur sur fond clair. Contraste sur le papier : 9,84:1. */
+  --carmin-900: #59121f; /* Carmin, état d’erreur. Toujours avec une icône et un message. Pas 900 : texte en couleur sur fond clair. Contraste sur le papier : 13,12:1. */
+}
+.dark {
+  --paper: #16181c;
+  --paper-2: #1f2227;
+  --ink: #e8e8e3;
+  --ink-soft: #9a9fa8;
+  --rule: #33373e;
+  --rule-strong: #e8e8e3;
+  --accent: var(--vermillon-400);
+  --accent-text: var(--vermillon-300);
+  --on-accent: #16181c;
+  --accent-soft: var(--vermillon-900);
+  --secondary: var(--prusse-300);
+  --secondary-text: var(--prusse-200);
+  --secondary-soft: var(--prusse-900);
+  --success: var(--vert-300);
+  --success-soft: var(--vert-900);
+  --warning: var(--ocre-300);
+  --warning-soft: var(--ocre-900);
+  --danger: var(--carmin-300);
+  --danger-soft: var(--carmin-900);
+  --focus: var(--vermillon-400);
+}
+:root:not(.dark) [data-theme="lecture"] {
+  --paper: #f3eee6;
+  --paper-2: #eae4d9;
+  --ink: #2a2420;
+  --ink-soft: #665b51;
+  --rule: #ddd3c3;
+  --rule-strong: #2a2420;
+  --accent: var(--vermillon-600);
+  --accent-text: var(--vermillon-700);
+  --accent-soft: var(--vermillon-50);
+  --secondary: var(--prusse-600);
+  --secondary-text: var(--prusse-800);
+  --secondary-soft: var(--prusse-100);
+  --success: var(--vert-700);
+  --success-soft: var(--vert-50);
+  --warning: var(--ocre-700);
+  --warning-soft: var(--ocre-50);
+  --danger: var(--carmin-700);
+  --danger-soft: var(--carmin-50);
+  --focus: var(--vermillon-600);
+}
+:root {
+  --space-1: 4px; /* Écart minimal : icône et texte. */
+  --space-2: 8px; /* Écart entre éléments liés ; padding vertical des étiquettes. */
+  --space-3: 12px; /* Écart entre boutons. */
+  --space-4: 16px; /* Padding des cartes et des boutons. */
+  --space-6: 24px; /* Marge entre blocs. */
+  --space-8: 32px; /* Marge entre sections, en mobile. */
+  --space-12: 48px; /* Marge entre sections. */
+  --space-16: 64px; /* Grands espaces de page, couverture. */
+  --radius-none: 0px; /* Par défaut : cartes, tableaux, encadrés. Le style « grille et filets » est carré. */
+  --radius-sm: 2px; /* Étiquettes. */
+  --radius-md: 4px; /* Boutons, champs de saisie. */
+  --border-thin: 1px; /* Filet fin (couleur rule) entre les éléments. */
+  --border-strong: 2px; /* Filet fort (couleur rule-strong) entre les sections ; contour de focus. */
+  --font-sans: articulat-cf, sans-serif;
+  --font-serif: "Source Serif 4", Georgia, serif;
+  --text-display: 600 48px/52px var(--font-sans); /* Grand titre d’accueil, couverture de diaporama. Graisse 600, comme sur le site. */
+  --text-h1: 600 36px/42px var(--font-sans); /* Titre de page. Graisse 600, comme sur le site. */
+  --text-h2: 900 22px/28px var(--font-sans); /* Intertitre : toujours en capitales (text-transform: uppercase), souligné d’un filet fin (rule). */
+  --text-h3: 600 18px/26px var(--font-sans); /* Titre de carte, de bloc. */
+  --text-body: 400 16px/26px var(--font-sans); /* Texte courant de l’interface. */
+  --text-small: 400 14px/22px var(--font-sans); /* Texte secondaire, signature, légendes. */
+  --text-label: 600 12px/16px var(--font-sans); /* Étiquettes, boutons compacts. */
+  --text-brand-name: 600 15px/20px var(--font-sans); /* Nom dans l’en-tête, après le signe de 24 px ; l’esperluette en 400, même encre. Jamais sur deux lignes. Typographie provisoire. */
+  --text-article: 400 18px/30px var(--font-serif); /* Corps des articles du blog, textes longs. */
+  --text-quote: italic 400 20px/32px var(--font-serif); /* Citation, précédée du filet vermillon (accent). */
+}
+.display {
+  font-family: var(--font-sans);
+  font-size: 48px;
+  line-height: 52px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+.h1 {
+  font-family: var(--font-sans);
+  font-size: 36px;
+  line-height: 42px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+.h2 {
+  font-family: var(--font-sans);
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+.h3 {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 26px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.small {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.brand-name {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.article {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 30px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.quote {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  line-height: 32px;
+  font-weight: 400;
+  letter-spacing: 0;
+  font-style: italic;
+}

@@ -1,4 +1,5 @@
-@import url('https://use.typekit.net/wpk6mjn.css'); /* Adobe Fonts : Articulat CF et Artifex CF seulement (HM-5) */
+@import url('https://use.typekit.net/wpk6mjn.css'); /* Adobe Fonts : Articulat CF (HM-5). Artifex CF est remplacée par Source Serif 4, auto-hébergée (main.jsx). */
+@import './styles/tokens.css'; /* Couleurs, polices et échelle du design system (charte.md, 10 décembre) */
 
 @tailwind base;
 @tailwind components;
@@ -11,42 +12,25 @@
   line-height: 1.8;
 }
 
-/* ── COULEURS (lot B : grille et filets) ─────────────────
-   Papier, encre, filets fins et forts, un seul accent.
-   Les anciennes variables (--bg, --text-h…) pointent sur les nouvelles,
-   pour que les pages pas encore refaites prennent la même palette. */
+/* ── COULEURS ─────────────────────────────────────────────
+   Les couleurs viennent de styles/tokens.css (papier, encre, filets, vermillon…).
+   Les anciennes variables (--bg, --text-h…) pointent sur les jetons,
+   pour les classes brand-* de Tailwind et le panneau maquette. */
 :root {
-  --paper:       #FAFAF8;
-  --paper-2:     #F1F1EC;
-  --ink:         #1C1C1C;
-  --ink-soft:    #5E5E58;
-  --rule:        #D6D6D0;
-  --rule-strong: #1C1C1C;
-  --accent:      #D9480F; /* Orange de CC Sudoku (HM-4), le même que les chiffres du joueur dans l'app, confirmé le 24 nov. */
-
   --bg: var(--paper); --bg-card: var(--paper-2); --surface: var(--paper-2);
   --primary: var(--accent); --primary-hover: var(--accent); --accent2: var(--ink);
   --text-h: var(--ink); --text-b: var(--ink); --text-m: var(--ink-soft);
   --border: var(--rule); --border-dark: var(--rule-strong);
   --card-shadow: none;
 }
-.dark {
-  --paper:       #16181C;
-  --paper-2:     #1F2227;
-  --ink:         #E8E8E3;
-  --ink-soft:    #9A9FA8;
-  --rule:        #33373E;
-  --rule-strong: #E8E8E3;
-  --accent:      #FF7A45; /* Même orange, éclairci pour le fond sombre (6,9:1) ; le thème sombre de l'app est bleu (HM-4). */
-}
 
 /* ── BASE ───────────────────────────────────────────────── */
-/* Polices (HM-5), retenues le 23 nov. : Articulat pour les titres et le texte,
-   Artifex (serif, même fonderie) pour le corps des articles du blog. */
+/* Polices : Articulat pour les titres et le texte (HM-5),
+   Source Serif 4 pour le corps des articles du blog (charte.md, remplace Artifex). */
 :root {
-  --font-titre: articulat-cf, sans-serif;
-  --font-texte: articulat-cf, sans-serif;
-  --font-article: artifex-cf, Georgia, serif;
+  --font-titre: var(--font-sans);
+  --font-texte: var(--font-sans);
+  --font-article: var(--font-serif);
 }
 
 body {
@@ -66,7 +50,7 @@ body {
 
 h1,h2,h3,h4 {
   font-family: var(--font-titre);
-  font-weight: 700;
+  font-weight: 600; /* Titres en 600 : la marque parle bas, pas fort (charte.md) */
   color: var(--text-h);
 }
 
@@ -98,7 +82,7 @@ h1,h2,h3,h4 {
   color: var(--text-m); margin: 1.5rem 0;
 }
 .markdown-body table { width:100%; border-collapse:collapse; margin:2rem 0; font-size:.875rem; }
-.markdown-body th { background:rgba(70,143,175,.08); color:var(--text-h); font-weight:bold; border:1px solid var(--border); padding:.75rem 1rem; text-align:left; }
+.markdown-body th { background:var(--paper-2); color:var(--text-h); font-weight:bold; border:1px solid var(--border); padding:.75rem 1rem; text-align:left; }
 .markdown-body td { border:1px solid var(--border); padding:.75rem 1rem; }
 .markdown-body img { max-width:100%; border-radius:8px; margin:1.5rem 0; }
 

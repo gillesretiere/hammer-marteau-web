@@ -18,9 +18,12 @@ const SiteHeader = () => {
         Aller au contenu
       </a>
       <Container className="flex h-14 items-center justify-between gap-4">
-        <Link to="/" className="flex h-11 items-center gap-2.5 font-primary text-[15px] font-semibold tracking-tight text-ink">
-          <Logo className="h-6 w-6" />
-          <span>Hammer <span className="font-normal text-ink-soft">&amp;</span> Marteau</span>
+        {/* Signe 24 px, écart 8 px, nom en 600 / 15 px, esperluette en 400 de la même encre (charte.md).
+            Le nom ne se coupe jamais : espaces insécables et nowrap. Sous 380 px de large, il ne tient pas
+            à côté du menu : signe seul. Le lien garde le nom pour les lecteurs d'écran. */}
+        <Link to="/" aria-label="Hammer & Marteau" className="flex h-11 shrink-0 items-center gap-2 font-primary text-[15px] font-semibold tracking-tight text-ink">
+          <Logo className="h-6 w-6 shrink-0" />
+          <span aria-hidden="true" className="hidden whitespace-nowrap min-[380px]:inline">Hammer{' '}<span className="font-normal">&amp;</span>{' '}Marteau</span>
         </Link>
         {/* Cibles de 44 px de haut (doigt), sans changer l'aspect. */}
         <nav className="flex items-center gap-3 sm:gap-5">
