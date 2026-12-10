@@ -49,18 +49,23 @@ Ce fichier passe le relais entre sessions. Il résume comment Gilles travaille, 
 
 ## Décisions prises
 
-- **Charte du site : `charte.md`**, copie de travail du design system de Direction (fichiers dans `docs/design-system/`, jetons dans `src/styles/tokens.css`, pas encore branchés). En cas d'écart, le design system fait foi. Elle prévoit le vermillon à la place de l'orange, Source Serif 4 à la place d'Artifex, le logo v2 et le thème « lecture » du blog : rien de tout ça n'est encore appliqué au code.
-- Couleurs, polices et logo en place aujourd'hui : relevé dans `docs/identite-visuelle.md` (9 décembre). Les décisions ci-dessous décrivent le site en ligne, jusqu'à l'application de la charte.
-- Accent orange : `#D9480F` en thème clair, le même orange que l'app CC Sudoku ; `#FF7A45` en thème sombre (HM-4). Contraste de 4,1:1 : à revoir si du texte courant passe en orange.
-- Polices : Articulat CF et Artifex CF, servies par Adobe Fonts. La licence interdit de les héberger soi-même, sauf achat chez Connary Fagen (HM-15). Le site n'appelle aucun autre service.
+- **Charte du site : `charte.md`**, copie de travail du design system de Direction (`docs/design-system/`). En cas d'écart, le design system fait foi. Appliquée et en ligne depuis le 10 décembre : vermillon, bleu de Prusse sur les étiquettes, Source Serif 4, thème « lecture » des articles, logo v2, nom insécable, titres en 600. Elle remplace l'orange de CC Sudoku (HM-4) et Artifex CF.
+- Jetons : `src/styles/tokens.css`, copie de `tokens.css` du design system avec trois adaptations notées en tête du fichier (sombre sur `.dark`, Articulat en `--font-sans`, « lecture » en clair seulement). À reporter si Direction exporte une nouvelle version. Composant `src/site/Tag.jsx` d'après le Tag du design system, avec un ton `warning` en plus pour « Brouillon ».
+- Polices : Articulat CF par Adobe Fonts ; la licence interdit de l'héberger soi-même, sauf achat chez Connary Fagen (HM-15). Source Serif 4 (OFL) est servie par le site lui-même (`@fontsource/source-serif-4`, importée dans `src/main.jsx`). Le site n'appelle aucun autre service qu'Adobe Fonts : les mentions légales restent justes.
+- Image de partage (`public/partage/apercu.jpg`) et icône iPhone refaites le 10 décembre. L'image a été composée en HTML et capturée avec Chrome sans interface ; aucun script n'est gardé dans le dépôt.
+- Ancien état (orange, Artifex, logo v1) : `docs/identite-visuelle.md`, relevé du 9 décembre, gardé pour mémoire.
 - Image du hero : image Magnific (gratuite), créditée « Image : Magnific. » dans les mentions légales. À remplacer le jour où une image propre à Hammer & Marteau existe.
 - Mentions légales : journaux nginx gardés 15 jours au plus (rotation quotidienne, 14 archives, HM-18). À garder vrai sur le futur VPS.
 - Réseaux : X (@hammeretmarteau) et GitHub. LinkedIn, Facebook, Instagram et YouTube s'ajouteront quand les comptes existeront.
 
-## Reste à faire (9 décembre)
+## Reste à faire (10 décembre)
 
 - **Changer de VPS** (Debian 11 n'a plus de support) : la carte la plus lourde. À cadrer quand Direction l'aura mise en tête des priorités.
 - HM-17 : pré-rendu des pages React, pour le référencement et les aperçus de lien. À cadrer.
 - HM-30 : version anglaise. À cadrer.
 - HM-26 : recherche dans le blog, plus tard.
-- En attente de Gilles : validations (HM-2, HM-11, HM-18, HM-20, HM-28), réécriture de l'article, suppression de la branche `refactoring-claude` (HM-16). Les branches `refonte/lot-a` et `refonte/lot-b`, déjà fusionnées, pourront partir en même temps.- La présentation de la page Blog parle encore d'« inclusion en santé numérique » : à revoir avec Gilles.
+- En attente de Gilles : validations (HM-2, HM-11, HM-18, HM-20, HM-28), réécriture de l'article, suppression de la branche `refactoring-claude` (HM-16). Les branches `refonte/lot-a` et `refonte/lot-b`, déjà fusionnées, pourront partir en même temps.
+- La présentation de la page Blog parle encore d'« inclusion en santé numérique » : à revoir avec Gilles.
+- Retirer Artifex CF du kit Adobe Fonts (Gilles, sur fonts.adobe.com) : le site ne l'utilise plus.
+- Les descriptions de `index.html` disent « applications, sites, livrets et vidéos » ; la charte dit « jeux et applications numériques ». À aligner si Gilles le souhaite.
+- nginx sert les `.woff2` en `application/octet-stream` (les navigateurs les chargent quand même) : ajouter `font/woff2` à la configuration, sur ce serveur ou sur le futur VPS.

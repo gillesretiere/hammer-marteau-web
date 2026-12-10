@@ -1,5 +1,8 @@
 # Site hammer-marteau.com : identité visuelle en place
 
+> **Remplacé par `charte.md`** (à la racine du dépôt), appliquée au site le 10 décembre 2026.
+> Ce relevé décrit l'état d'avant : orange de CC Sudoku, Artifex CF, logo v1. Il est gardé pour mémoire.
+
 État au 9 décembre 2026, relevé dans le code du site (branche `refonte/lot-c`, en ligne).
 Il n'existe pas de `charte.md` pour le site : les choix sont dans le code et dans les cartes Notion (HM-4, HM-5, HM-15, HM-20).
 
