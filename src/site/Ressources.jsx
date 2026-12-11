@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import portfolio from '../contenus/portfolio';
 
 // Ressources d'une fiche projet (livrets, vidéos…), lues dans
@@ -78,7 +79,7 @@ const Video = ({ e }) => {
       </p>
       <p className="mt-1 text-sm text-ink-soft">
         {e.detail}
-        {!e.fichier && e.externe && <> · Google Drive <span className="text-accent">↗</span></>}
+        {!e.fichier && e.externe && <> · Google Drive <ArrowUpRight size={14} strokeWidth={2} className="inline align-[-2px] text-accent" aria-hidden="true" /></>}
       </p>
     </div>
   );

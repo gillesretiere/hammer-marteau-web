@@ -2,8 +2,13 @@
    Section « Pages produits » de charte.md (11 décembre) : l'interface suit la charte du site, pas celle de l'app.
    Papier, encre, filets, vermillon pour les liens ; pas d'aplat ni de fond aux couleurs de l'app.
    Les captures, l'icône et le badge restent tels quels, avec leurs couleurs.
-   Valeurs reprises de src/styles/tokens.css. Le thème suit le réglage de l'appareil (pas de bouton ici). */
+   Valeurs reprises de src/styles/tokens.css. En-tête et thème comme le site : classe .dark posée par le script
+   en tête de page et par theme.js, avec la même clé que le site (le choix fait sur le site vaut ici). */
 @import url('https://use.typekit.net/wpk6mjn.css'); /* Articulat CF, comme le site (Adobe Fonts, déjà dans les mentions légales) */
+
+/* Source Serif 4 (OFL, licence dans polices/), servie par le site : réponses de l'assistance. */
+@font-face { font-family: 'Source Serif 4'; font-style: normal; font-weight: 400; font-display: swap; src: url('polices/source-serif-4-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Source Serif 4'; font-style: normal; font-weight: 600; font-display: swap; src: url('polices/source-serif-4-latin-600-normal.woff2') format('woff2'); }
 
 :root {
   --paper: #FAFAF8;
@@ -12,22 +17,18 @@
   --ink-soft: #5E5E58;
   --rule: #D6D6D0;
   --rule-strong: #1C1C1C;
-  --accent: #C53A22;       /* vermillon 600 : focus */
-  --accent-text: #A22812;  /* vermillon 700 : liens et texte en couleur */
+  --accent: #C53A22;       /* vermillon 600 : soulignement des liens, focus */
   color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #16181C;
-    --paper-2: #1F2227;
-    --ink: #E8E8E3;
-    --ink-soft: #9A9FA8;
-    --rule: #33373E;
-    --rule-strong: #E8E8E3;
-    --accent: #F97961;
-    --accent-text: #FFA795;
-    color-scheme: dark;
-  }
+:root.dark {
+  --paper: #16181C;
+  --paper-2: #1F2227;
+  --ink: #E8E8E3;
+  --ink-soft: #9A9FA8;
+  --rule: #33373E;
+  --rule-strong: #E8E8E3;
+  --accent: #F97961;
+  color-scheme: dark;
 }
 * { box-sizing: border-box; }
 body {
@@ -35,28 +36,55 @@ body {
   background: var(--paper);
   color: var(--ink);
   font: 17px/1.6 articulat-cf, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  padding: max(24px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 48px max(16px, env(safe-area-inset-left));
+  padding: 0 0 48px;
 }
-main { max-width: 680px; margin: 0 auto; }
-/* En-tête : icône de l'app et titre, filet fort dessous (grille et filets). */
-header { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; padding-bottom: 20px; border-bottom: 2px solid var(--rule-strong); }
-header img { width: 64px; height: 64px; border-radius: 14px; border: 1px solid var(--rule); }
-header p { margin: 0; color: var(--ink-soft); font-size: 15px; }
+main, .langue { max-width: 712px; margin: 0 auto; padding: 24px max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); }
+
+/* En-tête du site, comme src/site/SiteHeader.jsx : signe et nom, Portfolio, Blog, bouton de thème. */
+header.site { position: sticky; top: 0; z-index: 40; background: var(--paper); border-bottom: 1px solid var(--rule); padding-top: env(safe-area-inset-top); }
+.site-cadre { max-width: 1152px; height: 56px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.marque { display: flex; align-items: center; gap: 8px; height: 44px; flex-shrink: 0; color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 600; letter-spacing: -0.025em; }
+.marque svg { width: 24px; height: 24px; flex-shrink: 0; fill: currentColor; }
+.marque > span { white-space: nowrap; }
+.marque .esperluette { font-weight: 400; }
+header.site nav { display: flex; align-items: center; gap: 12px; }
+header.site nav a { display: flex; align-items: center; height: 44px; padding: 0 4px; font-size: 15px; color: var(--ink-soft); text-decoration: none; }
+header.site nav a:hover { color: var(--ink); }
+header.site nav a.actif { color: var(--ink); text-decoration: underline 2px var(--accent); text-underline-offset: 6px; }
+.theme { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-right: -12px; padding: 0; border: 0; background: none; color: var(--ink-soft); cursor: pointer; }
+.theme:hover { color: var(--ink); }
+.theme svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.dark .theme .lune, :root:not(.dark) .theme .soleil { display: none; }
+.aller { position: absolute; left: -9999px; }
+.aller:focus { left: 16px; top: 12px; z-index: 50; background: var(--paper); color: var(--ink); padding: 6px 12px; font-size: 14px; }
+@media (max-width: 379px) { .marque > span { display: none; } }
+@media (min-width: 640px) { header.site nav { gap: 20px; } .site-cadre { padding: 0 24px; } }
+
+/* En-tête de la page : icône de l'app et titre, filet fort dessous (grille et filets). */
+main header { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; padding-bottom: 20px; border-bottom: 2px solid var(--rule-strong); }
+main header img { width: 64px; height: 64px; border-radius: 14px; border: 1px solid var(--rule); }
+main header p { margin: 0; color: var(--ink-soft); font-size: 15px; }
 h1 { font-size: 28px; line-height: 1.2; margin: 0; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
-h2 { font-size: 19px; font-weight: 600; margin: 32px 0 8px; padding-top: 16px; border-top: 1px solid var(--rule); }
+/* Intertitres sans filet : l'espace et la taille font la hiérarchie (Gilles, 11 décembre).
+   Seuls filets de la page : le filet fort sous l'en-tête et celui du pied de page. */
+h2 { font-size: 23px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01em; margin: 56px 0 12px; }
 p, li { max-width: 65ch; }
 ul { padding-left: 22px; }
-a { color: var(--accent-text); text-underline-offset: 3px; }
+/* Liens comme dans le site : texte à l'encre, soulignés de vermillon. */
+main a { color: var(--ink); text-decoration: underline 2px var(--accent); text-underline-offset: 4px; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* Encadré : angles carrés, fond secondaire et filet fin. */
 .encart { background: var(--paper-2); border: 1px solid var(--rule); padding: 14px 18px; }
-dt { font-weight: 600; margin-top: 18px; }
-dd { margin: 4px 0 0; }
-footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--rule); color: var(--ink-soft); font-size: 14px; }
+/* Questions fréquentes : la question en sans, la réponse en serif derrière un filet, comme une réponse écrite à la main
+   (Gilles, 11 décembre ; style « quote » de la charte, filet neutre pour ne pas aligner sept traits vermillon). */
+dt { font-weight: 600; margin-top: 32px; }
+dt:first-child { margin-top: 16px; }
+dd { margin: 10px 0 0; padding-left: 16px; border-left: 2px solid var(--rule); font-family: 'Source Serif 4', Georgia, serif; font-size: 18px; line-height: 1.65; max-width: 65ch; }
+footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--rule); color: var(--ink-soft); font-size: 14px; }
 
 /* Page de présentation de l'app (/cc-sudoku/ et /cc-sudoku/en/) */
-.presentation header { margin-bottom: 20px; }
-.presentation header img { width: 88px; height: 88px; border-radius: 20px; }
+main.presentation header { margin-bottom: 20px; }
+main.presentation header img { width: 88px; height: 88px; border-radius: 20px; }
 .presentation h1 { font-size: 34px; }
 .promesse { font-size: 21px; line-height: 1.45; margin: 0 0 20px; text-wrap: balance; }
 /* Badge officiel d'Apple, servi depuis le site : aucun appel à un autre service */
@@ -67,9 +95,9 @@ footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--rule);
 .captures figure { flex: 0 0 min(62%, 240px); margin: 0; scroll-snap-align: start; }
 .captures img { width: 100%; height: auto; display: block; border-radius: 18px; border: 1px solid var(--rule); }
 .captures figcaption { font-size: 14px; color: var(--ink-soft); margin-top: 8px; }
-/* Les trois temps de l'indice : une liste entre filets fins, sans aplat. */
-.temps { list-style: none; padding: 0; margin: 12px 0 0; border-top: 1px solid var(--rule); }
-.temps li { border-bottom: 1px solid var(--rule); padding: 12px 0; }
+/* Les trois temps de l'indice : une simple liste espacée, sans filet ni aplat. */
+.temps { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
 .temps strong { font-weight: 600; }
-.langue { position: absolute; top: max(16px, env(safe-area-inset-top)); right: max(16px, env(safe-area-inset-right)); font-size: 14px; }
-footer a { color: var(--ink-soft); }
+.langue { display: block; padding-top: 12px; text-align: right; font-size: 14px; color: var(--ink-soft); text-decoration: underline 1px; text-underline-offset: 4px; }
+.langue + main { padding-top: 8px; }
+main footer a { color: var(--ink-soft); text-decoration: underline 1px currentColor; }

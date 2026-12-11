@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
 import Container from '../site/Container';
 import Prose from '../site/Prose';
 import useIndex from '../site/useIndex';
@@ -60,8 +61,9 @@ const ProjectDetail = () => {
           <Fact label="Année">
             {year}
             {meta.url && (
-              <a href={meta.url} target="_blank" rel="noopener noreferrer" className="ml-3 text-ink underline decoration-accent decoration-2 underline-offset-4">
-                Voir le site ↗
+              <a href={meta.url} target="_blank" rel="noopener noreferrer" className="ml-3 inline-flex items-center gap-1 text-ink underline decoration-accent decoration-2 underline-offset-4">
+                {/* Icône dessinée : le caractère ↗ s'affiche en emoji sur iPhone et iPad. */}
+                Voir le site <ArrowUpRight size={16} strokeWidth={2} className="text-accent" aria-hidden="true" />
               </a>
             )}
           </Fact>
