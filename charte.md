@@ -98,9 +98,17 @@ Vermillon et bleu de Prusse inchangés (vermillon 700 : 6,4:1 sur le crème). Te
 | body (sans) | 16px / 26px | 400 | Texte courant de l’interface. |
 | small (sans) | 14px / 22px | 400 | Texte secondaire, signature, légendes. |
 | label (sans) | 12px / 16px | 600 | Étiquettes, boutons compacts. |
-| brand-name (sans) | 15px / 20px | 600 | Nom dans l’en-tête, après le signe de 24 px ; l’esperluette en 400, de la même encre que le nom. |
+| brand-name (sans) | 15px / 20px | 600 | Nom dans l’en-tête, après le signe de 24 px ; l’esperluette en 400, même encre. |
 | article (serif) | 18px / 30px | 400 | Corps des articles du blog, textes longs. |
 | quote (serif) | 20px / 32px | 400 | Citation, précédée du filet vermillon (accent). |
+
+## Pages produits (CC Sudoku, Saynètes…)
+
+Les pages vitrines des apps servies par le site (`/cc-sudoku/`, puis Saynètes) suivent la charte du site, pas celle de l'app.
+
+- Interface de la page : charte du site (en-tête, navigation, liens, boutons, filets, titres, fonds). Plus d'orange dans l'interface.
+- Captures d'écran, icône et visuels de l'app : tels quels, avec leurs couleurs, jamais recolorés.
+- Aucun aplat ni fond aux couleurs de l'app dans la page. Les couleurs des apps peuvent changer sans toucher au site.
 
 ## Illustration de la page d'accueil
 

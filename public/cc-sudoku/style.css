@@ -1,45 +1,58 @@
-/* Pages CC Sudoku sur hammer-marteau.com : couleurs du thème Instrument, polices du système (aucun appel externe). */
+/* Pages CC Sudoku sur hammer-marteau.com (présentation, assistance, confidentialité, en français et en anglais).
+   Section « Pages produits » de charte.md (11 décembre) : l'interface suit la charte du site, pas celle de l'app.
+   Papier, encre, filets, vermillon pour les liens ; pas d'aplat ni de fond aux couleurs de l'app.
+   Les captures, l'icône et le badge restent tels quels, avec leurs couleurs.
+   Valeurs reprises de src/styles/tokens.css. Le thème suit le réglage de l'appareil (pas de bouton ici). */
+@import url('https://use.typekit.net/wpk6mjn.css'); /* Articulat CF, comme le site (Adobe Fonts, déjà dans les mentions légales) */
+
 :root {
-  --fond: #EDEDE9;
-  --carte: #F6F6F3;
-  --trait: #C2C2BA;
-  --encre: #1C1C1C;
-  --discret: #5E5E58;
-  --accent: #D9480F;
+  --paper: #FAFAF8;
+  --paper-2: #F1F1EC;
+  --ink: #1C1C1C;
+  --ink-soft: #5E5E58;
+  --rule: #D6D6D0;
+  --rule-strong: #1C1C1C;
+  --accent: #C53A22;       /* vermillon 600 : focus */
+  --accent-text: #A22812;  /* vermillon 700 : liens et texte en couleur */
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --fond: #16181C;
-    --carte: #1F2227;
-    --trait: #33373E;
-    --encre: #E8E8E3;
-    --discret: #9A9FA8;
-    --accent: #FF7A45;
+    --paper: #16181C;
+    --paper-2: #1F2227;
+    --ink: #E8E8E3;
+    --ink-soft: #9A9FA8;
+    --rule: #33373E;
+    --rule-strong: #E8E8E3;
+    --accent: #F97961;
+    --accent-text: #FFA795;
     color-scheme: dark;
   }
 }
 * { box-sizing: border-box; }
 body {
   margin: 0;
-  background: var(--fond);
-  color: var(--encre);
-  font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.6 articulat-cf, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   padding: max(24px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 48px max(16px, env(safe-area-inset-left));
 }
 main { max-width: 680px; margin: 0 auto; }
-header { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; }
-header img { width: 64px; height: 64px; border-radius: 14px; border: 1px solid var(--trait); }
-header p { margin: 0; color: var(--discret); font-size: 15px; }
-h1 { font-size: 28px; line-height: 1.2; margin: 0; text-wrap: balance; }
-h2 { font-size: 19px; margin: 32px 0 8px; }
+/* En-tête : icône de l'app et titre, filet fort dessous (grille et filets). */
+header { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; padding-bottom: 20px; border-bottom: 2px solid var(--rule-strong); }
+header img { width: 64px; height: 64px; border-radius: 14px; border: 1px solid var(--rule); }
+header p { margin: 0; color: var(--ink-soft); font-size: 15px; }
+h1 { font-size: 28px; line-height: 1.2; margin: 0; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
+h2 { font-size: 19px; font-weight: 600; margin: 32px 0 8px; padding-top: 16px; border-top: 1px solid var(--rule); }
 p, li { max-width: 65ch; }
 ul { padding-left: 22px; }
-a { color: var(--accent); }
-.encart { background: var(--carte); border: 1px solid var(--trait); border-radius: 12px; padding: 14px 18px; }
+a { color: var(--accent-text); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* Encadré : angles carrés, fond secondaire et filet fin. */
+.encart { background: var(--paper-2); border: 1px solid var(--rule); padding: 14px 18px; }
 dt { font-weight: 600; margin-top: 18px; }
 dd { margin: 4px 0 0; }
-footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--trait); color: var(--discret); font-size: 14px; }
+footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--rule); color: var(--ink-soft); font-size: 14px; }
 
 /* Page de présentation de l'app (/cc-sudoku/ et /cc-sudoku/en/) */
 .presentation header { margin-bottom: 20px; }
@@ -49,12 +62,14 @@ footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--trait)
 /* Badge officiel d'Apple, servi depuis le site : aucun appel à un autre service */
 .app-store { display: inline-block; line-height: 0; }
 .app-store img { height: 54px; width: auto; }
+/* Captures de l'app : telles quelles, coins d'écran de téléphone. */
 .captures { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 28px -16px 8px; padding: 4px 16px 12px; }
 .captures figure { flex: 0 0 min(62%, 240px); margin: 0; scroll-snap-align: start; }
-.captures img { width: 100%; height: auto; display: block; border-radius: 18px; border: 1px solid var(--trait); }
-.captures figcaption { font-size: 14px; color: var(--discret); margin-top: 8px; }
-.temps { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 10px; }
-.temps li { background: var(--carte); border: 1px solid var(--trait); border-radius: 12px; padding: 12px 16px; }
-.temps strong { color: var(--accent); }
+.captures img { width: 100%; height: auto; display: block; border-radius: 18px; border: 1px solid var(--rule); }
+.captures figcaption { font-size: 14px; color: var(--ink-soft); margin-top: 8px; }
+/* Les trois temps de l'indice : une liste entre filets fins, sans aplat. */
+.temps { list-style: none; padding: 0; margin: 12px 0 0; border-top: 1px solid var(--rule); }
+.temps li { border-bottom: 1px solid var(--rule); padding: 12px 0; }
+.temps strong { font-weight: 600; }
 .langue { position: absolute; top: max(16px, env(safe-area-inset-top)); right: max(16px, env(safe-area-inset-right)); font-size: 14px; }
-footer a { color: var(--discret); }
+footer a { color: var(--ink-soft); }
