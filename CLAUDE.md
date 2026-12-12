@@ -62,7 +62,7 @@ Ce fichier passe le relais entre sessions. Il résume comment Gilles travaille, 
 
 ## Reste à faire (10 décembre)
 
-- **Changer de VPS** (Debian 11 n'a plus de support) : la carte la plus lourde. À cadrer quand Direction l'aura mise en tête des priorités.
+- **Changer de VPS** (Debian 11 n'a plus de support) : la carte la plus lourde. À cadrer quand Direction l'aura mise en tête des priorités. Gilles a choisi d'y attendre deux réglages nginx (12 décembre) : les `.woff2`, servis en `application/octet-stream` (les navigateurs les chargent quand même), à déclarer en `font/woff2` ; et la redirection de `www.hammer-marteau.com` vers `hammer-marteau.com`, qui servent aujourd'hui le même site en double. Reporter aussi le réglage de cache.
 - HM-17 : pré-rendu des pages React, pour le référencement et les aperçus de lien. À cadrer.
 - HM-30 : version anglaise. À cadrer.
 - HM-26 : recherche dans le blog, plus tard.
@@ -70,4 +70,3 @@ Ce fichier passe le relais entre sessions. Il résume comment Gilles travaille, 
 - La présentation de la page Blog parle encore d'« inclusion en santé numérique » : à revoir avec Gilles.
 - Retirer Artifex CF du kit Adobe Fonts (Gilles, sur fonts.adobe.com) : le site ne l'utilise plus.
 - Les descriptions de `index.html` disent « applications, sites, livrets et vidéos » ; la charte dit « jeux et applications numériques ». À aligner si Gilles le souhaite.
-- nginx sert les `.woff2` en `application/octet-stream` (les navigateurs les chargent quand même) : ajouter `font/woff2` à la configuration, sur ce serveur ou sur le futur VPS.
