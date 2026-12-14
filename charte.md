@@ -1,13 +1,13 @@
 # Charte — Hammer & Marteau (site)
 
-Copie de travail pour le dépôt. **Référence : le Design System « Hammer & Marteau » dans Claude** (https://claude.ai/artifact/Hfh6h5DKXFPuadPiCQALTE). En cas d'écart, le Design System fait foi. Version du 10 décembre 2026. Ce fichier concerne le site ; les apps ont leur propre charte.
+Copie de travail pour le dépôt. **Référence : le Design System « Hammer & Marteau » dans Claude** (https://claude.ai/artifact/Hfh6h5DKXFPuadPiCQALTE). En cas d'écart, le Design System fait foi. Version du 13 décembre 2026 (décisions prises après l'intégration). Ce fichier concerne le site ; les apps ont leur propre charte.
 
 ## Marque
 
 - Positionnement : « Hammer & Marteau est un studio indépendant. Il conçoit et fabrique des jeux et des applications numériques. »
 - Valeurs : artisanat et précision ; double culture ; sobriété.
 - « Logique numérique et illogisme romantique » : romantique au sens de ce qui produit une impression vive sur la sensibilité, éveille l'imagination, le rêve (CNRTL). Pas un registre doux.
-- Ton : sobre et précis, vouvoiement (FR), « you » (EN). Pas de jargon marketing, pas de superlatifs, pas de points d'exclamation.
+- Ton : sobre et précis, vouvoiement (FR), « you » (EN). Pas de jargon marketing, pas de superlatifs, pas de points d'exclamation. Exception : les pages produits tutoient (la voix du produit).
 - Nom : « Hammer & Marteau », jamais « H&M » en public.
 - Signature : « un jeu / une application / une publication Hammer & Marteau » ; « a Hammer & Marteau game / app » ; « published by Hammer & Marteau ».
 - Langues : tout le site en FR et EN, sauf le blog (FR). Sélecteur « FR / EN » dans l'en-tête.
@@ -34,7 +34,7 @@ Copie de travail pour le dépôt. **Référence : le Design System « Hammer & M
 | `--rule` | `#D6D6D0` | `#33373E` | Filet fin entre les éléments (1 px). Décoratif, jamais seul porteur d’information. |
 | `--rule-strong` | `#1C1C1C` | `#E8E8E3` | Filet fort entre les sections (2 px), sous l’en-tête. |
 | `--accent` | `#C53A22` | `#F97961` | Vermillon d’action : boutons principaux, focus, filet des citations. 5,0:1 sur paper en clair, 6,7:1 en sombre. |
-| `--accent-text` | `#A22812` | `#FFA795` | Liens et texte en vermillon. 7,1:1 en clair, 9,5:1 en sombre. |
+| `--accent-text` | `#A22812` | `#FFA795` | Texte en vermillon hors liens (rubriques, petites mentions). 7,1:1 en clair, 9,5:1 en sombre. |
 | `--on-accent` | `#FFFFFF` | `#16181C` | Texte sur un fond accent. Blanc sur vermillon 600 : 5,3:1 ; encre sombre sur vermillon 400 : 6,7:1. |
 | `--accent-soft` | `#FEF4F2` | `#5B1105` | Fond teinté vermillon (mise en avant discrète). Texte dessus : accent-text en clair, vermillon-200 en sombre. |
 | `--secondary` | `#3D73B6` | `#9CC4F7` | Bleu de Prusse : étiquettes, encadrés d’information, icônes secondaires. |
@@ -63,7 +63,7 @@ colors: {
 }
 ```
 
-Règles : texte en couleur au pas 700 (clair) ou 300 (sombre) ; boutons et accents au 600 ; fonds 50–100 ; filets 200. Un seul bouton vermillon par vue. Une erreur (carmin) porte toujours une icône et un message. Dans le site, les rôles sont fixes : vermillon = action, bleu de Prusse = information ; jamais d'inversion. Le vermillon et le bleu de Prusse ne se touchent jamais (même luminosité, le bord vibre) : toujours séparés par du papier ou de l'encre.
+Règles : texte en couleur au pas 700 (clair) ou 300 (sombre) ; boutons et accents au 600 ; fonds 50–100 ; filets 200. Un seul bouton vermillon par vue. Une erreur (carmin) porte toujours une icône et un message. **Liens : texte à l'encre, souligné d'un filet vermillon de 2 px (`--accent`)** ; on ne colore pas le texte des liens (le vermillon 300 tire vers le saumon en sombre). Dans le site, les rôles sont fixes : vermillon = action, bleu de Prusse = information ; jamais d'inversion. Le vermillon et le bleu de Prusse ne se touchent jamais (même luminosité, le bord vibre) : toujours séparés par du papier ou de l'encre.
 
 ### Thème « lecture » (blog)
 
@@ -85,21 +85,22 @@ Vermillon et bleu de Prusse inchangés (vermillon 700 : 6,4:1 sur le crème). Te
 
 - Titres et interface : Articulat CF, via le kit Adobe Fonts (inchangé).
 - Articles : **Source Serif 4 remplace Artifex CF.** Licence OFL : héberger les fichiers (woff2) sur le serveur du site plutôt que Google Fonts, pour ne pas ajouter de service extérieur aux mentions légales. Retirer Artifex CF du kit Adobe.
-- Titres `display` et `h1` en graisse 600, approche −0,04 em.
+- Tous les titres en 600, intertitres compris, sans capitales.
+- Serif des articles : Source Serif 4 en 400, confirmée le 13/12 (essais 300, 350, Lora et EB Garamond écartés).
 - Supports hors site : Hanken Grotesk et Source Serif 4.
-- Échelle à confronter aux tailles actuelles du site avant de l'appliquer.
+- Échelle alignée sur les tailles du site le 13/12 : rien à changer côté site.
 
 | Style | Taille / interligne | Graisse | Note |
 | --- | --- | --- | --- |
-| display (sans) | 48px / 52px | 600 | Grand titre de page d’accueil, couverture de diaporama. |
-| h1 (sans) | 36px / 42px | 600 | Titre de page. |
-| h2 (sans) | 22px / 28px | 900 | Intertitre : toujours en capitales (text-transform: uppercase), souligné d’un filet fin (rule). |
+| display (sans) | 60px / 60px, −0,03 em | 600 | Grand titre de page d’accueil. |
+| h1 (sans) | 51px / 51px, −0,025 em | 600 | Titre de page (Portfolio, Blog). Titre d’article : 42,5 / 44,6 px. |
+| h2 (sans) | 24px / 32px | 600 | Intertitre, sans capitales. Article : filet fin au-dessus. Page produit : sans filet, 56 px au-dessus. |
 | h3 (sans) | 18px / 26px | 600 | Titre de carte, de bloc. |
-| body (sans) | 16px / 26px | 400 | Texte courant de l’interface. |
+| body (sans) | 16px / 24px | 400 | Texte courant de l’interface. Pages produits : 17 px, interligne 1,6. |
 | small (sans) | 14px / 22px | 400 | Texte secondaire, signature, légendes. |
 | label (sans) | 12px / 16px | 600 | Étiquettes, boutons compacts. |
 | brand-name (sans) | 15px / 20px | 600 | Nom dans l’en-tête, après le signe de 24 px ; l’esperluette en 400, même encre. |
-| article (serif) | 18px / 30px | 400 | Corps des articles du blog, textes longs. |
+| article (serif) | 18px / 32px | 400 | Corps des articles du blog, textes longs. |
 | quote (serif) | 20px / 32px | 400 | Citation, précédée du filet vermillon (accent). |
 
 ## Pages produits (CC Sudoku, Saynètes…)
@@ -108,6 +109,8 @@ Les pages vitrines des apps servies par le site (`/cc-sudoku/`, puis Saynètes) 
 
 - Interface de la page : charte du site (en-tête, navigation, liens, boutons, filets, titres, fonds). Plus d'orange dans l'interface.
 - Captures d'écran, icône et visuels de l'app : tels quels, avec leurs couleurs, jamais recolorés.
+- Ton : tutoiement. Corps : 17 px, interligne 1,6. Intertitres sans filet ; un seul filet fort, sous l'en-tête de l'app.
+- Motif « Réponse » (FAQ, assistance) : Source Serif 4, 18 px, filet gauche de 2 px en `--rule`. Réservé aux pages d'aide.
 - Aucun aplat ni fond aux couleurs de l'app dans la page. Les couleurs des apps peuvent changer sans toucher au site.
 
 ## Illustration de la page d'accueil

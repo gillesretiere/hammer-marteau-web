@@ -11,8 +11,10 @@ const links = [
 
 const SiteHeader = () => {
   const { isDark, toggleTheme } = useTheme();
+  // Fond opaque : « paper » est une variable CSS, Tailwind ne sait pas lui ajouter d'opacité
+  // (bg-paper/95 ne produisait aucun fond, et le texte passait sous l'en-tête au défilement).
   return (
-    <header className="sticky top-0 z-40 border-b border-rule bg-paper/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-rule bg-paper">
       {/* Clavier : premier arrêt de la touche Tab, invisible tant qu'on ne l'atteint pas. */}
       <a href="#contenu" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:bg-paper focus:px-3 focus:py-1.5 focus:text-sm focus:text-ink">
         Aller au contenu

@@ -50,7 +50,7 @@ Ce fichier passe le relais entre sessions. Il résume comment Gilles travaille, 
 
 ## Décisions prises
 
-- **Charte du site : `charte.md`**, copie de travail du design system de Direction (`docs/design-system/`). En cas d'écart, le design system fait foi. Appliquée et en ligne depuis le 10 décembre : vermillon, bleu de Prusse sur les étiquettes, Source Serif 4, thème « lecture » des articles, logo v2, nom insécable, titres en 600. Elle remplace l'orange de CC Sudoku (HM-4) et Artifex CF.
+- **Charte du site : `charte.md`**, copie de travail du design system de Direction (`docs/design-system/`). En cas d'écart, le design system fait foi. Appliquée et en ligne depuis le 10 décembre : vermillon, bleu de Prusse sur les étiquettes, Source Serif 4, thème « lecture » des articles, logo v2, nom insécable, titres en 600. Elle remplace l'orange de CC Sudoku (HM-4) et Artifex CF. Version du 13 décembre, déposée le 14 : elle reprend les décisions de Direction après le retour d'intégration (`docs/retour-integration-charte.md`), soit les liens à l'encre soulignés de vermillon, l'échelle alignée sur le site, Source Serif 4 confirmée en 400, le tutoiement et le motif « Réponse » des pages produits. Elle décrit le site tel qu'il est. Suivi : HM-32 et HM-33.
 - Jetons : `src/styles/tokens.css`, copie de `tokens.css` du design system avec trois adaptations notées en tête du fichier (sombre sur `.dark`, Articulat en `--font-sans`, « lecture » en clair seulement). À reporter si Direction exporte une nouvelle version. Composant `src/site/Tag.jsx` d'après le Tag du design system, avec un ton `warning` en plus pour « Brouillon ».
 - Polices : Articulat CF par Adobe Fonts ; la licence interdit de l'héberger soi-même, sauf achat chez Connary Fagen (HM-15). Source Serif 4 (OFL) est servie par le site lui-même (`@fontsource/source-serif-4`, importée dans `src/main.jsx`). Le site n'appelle aucun autre service qu'Adobe Fonts : les mentions légales restent justes.
 - Pages produits (`public/cc-sudoku/`, plus tard Saynètes) : section « Pages produits » de `charte.md` (11 décembre). L'interface suit la charte du site (papier, encre, filets, vermillon, Articulat), sans aplat ni fond aux couleurs de l'app ; captures, icône et badge restent tels quels. Tout tient dans `public/cc-sudoku/style.css`, qui recopie les valeurs de `src/styles/tokens.css` : à garder en accord. Chaque page porte l'en-tête du site, recopié en HTML d'après `SiteHeader.jsx`, et `theme.js` reprend la règle et la clé de `useTheme.jsx`, pour que le thème choisi sur le site vaille aussi ici : à modifier ensemble. Les liens vers `style.css` et `theme.js` portent un `?v=`, ajouté quand nginx n'envoyait aucun en-tête de cache. Depuis le réglage de cache du 12 décembre, il n'est plus indispensable, mais le changer ne coûte rien. Ces pages tutoient le lecteur, et c'est voulu : c'est l'app qui parle, à travers Hammer & Marteau (Gilles, 11 décembre). Ne pas les passer au vouvoiement.
@@ -60,13 +60,13 @@ Ce fichier passe le relais entre sessions. Il résume comment Gilles travaille, 
 - Mentions légales : journaux nginx gardés 15 jours au plus (rotation quotidienne, 14 archives, HM-18). À garder vrai sur le futur VPS.
 - Réseaux : X (@hammeretmarteau) et GitHub. LinkedIn, Facebook, Instagram et YouTube s'ajouteront quand les comptes existeront.
 
-## Reste à faire (10 décembre)
+## Reste à faire (14 décembre)
 
 - **Changer de VPS** (Debian 11 n'a plus de support) : la carte la plus lourde. À cadrer quand Direction l'aura mise en tête des priorités. Gilles a choisi d'y attendre deux réglages nginx (12 décembre) : les `.woff2`, servis en `application/octet-stream` (les navigateurs les chargent quand même), à déclarer en `font/woff2` ; et la redirection de `www.hammer-marteau.com` vers `hammer-marteau.com`, qui servent aujourd'hui le même site en double. Reporter aussi le réglage de cache.
 - HM-17 : pré-rendu des pages React, pour le référencement et les aperçus de lien. À cadrer.
 - HM-30 : version anglaise. À cadrer.
 - HM-26 : recherche dans le blog, plus tard.
-- En attente de Gilles : validations (HM-2, HM-11, HM-18, HM-20, HM-28), réécriture de l'article, suppression de la branche `refactoring-claude` (HM-16). Les branches `refonte/lot-a` et `refonte/lot-b`, déjà fusionnées, pourront partir en même temps.
+- En attente de Gilles : réécriture de l'article (HM-11), suppression de la branche `refactoring-claude` (HM-16). HM-2, HM-18, HM-20 et HM-28 sont closes depuis le 14 décembre. Les branches `refonte/lot-a` et `refonte/lot-b`, déjà fusionnées, pourront partir en même temps.
 - La présentation de la page Blog parle encore d'« inclusion en santé numérique » : à revoir avec Gilles.
 - Retirer Artifex CF du kit Adobe Fonts (Gilles, sur fonts.adobe.com) : le site ne l'utilise plus.
 - Les descriptions de `index.html` disent « applications, sites, livrets et vidéos » ; la charte dit « jeux et applications numériques ». À aligner si Gilles le souhaite.
