@@ -66,7 +66,7 @@ Ce fichier passe le relais entre sessions. Il résume comment Gilles travaille, 
 - HM-17 : pré-rendu des pages React, pour le référencement et les aperçus de lien. À cadrer.
 - HM-30 : version anglaise. À cadrer.
 - HM-26 : recherche dans le blog, plus tard.
-- En attente de Gilles : réécriture de l'article (HM-11), suppression de la branche `refactoring-claude` (HM-16). HM-2, HM-18, HM-20 et HM-28 sont closes depuis le 14 décembre. Les branches `refonte/lot-a` et `refonte/lot-b`, déjà fusionnées, pourront partir en même temps.
+- HM-11 : Gilles reprend l'article « Développer CC Sudoku avec l'IA » quand le skill « Editoriaux » sera prêt (semaine du 14 décembre). Il reste en brouillon d'ici là. HM-2, HM-16, HM-18, HM-20 et HM-28 sont closes depuis le 14 décembre ; la branche `refactoring-claude` est supprimée. Les branches `refonte/lot-a` et `refonte/lot-b`, déjà fusionnées, pourront partir quand Gilles le voudra.
 - La présentation de la page Blog parle encore d'« inclusion en santé numérique » : à revoir avec Gilles.
 - Retirer Artifex CF du kit Adobe Fonts (Gilles, sur fonts.adobe.com) : le site ne l'utilise plus.
 - Les descriptions de `index.html` disent « applications, sites, livrets et vidéos » ; la charte dit « jeux et applications numériques ». À aligner si Gilles le souhaite.
