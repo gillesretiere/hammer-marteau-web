@@ -26,8 +26,31 @@ const retirerBrouillons = () => {
   }
 }
 
+// En local seulement : sert public/<dossier>/index.html pour /<dossier>/, comme nginx en ligne.
+// Sans ça, /cc-sudoku/ ou /mentions-legales/ tombent sur l'application React et sa page 404.
+// /<dossier> sans barre finale est redirigé vers /<dossier>/, comme nginx. Sans effet sur le build.
+const servirPagesStatiques = () => ({
+  name: 'servir-pages-statiques',
+  apply: 'serve',
+  configureServer(server) {
+    const publicDir = server.config.publicDir
+    server.middlewares.use((req, res, next) => {
+      const [chemin, requete = ''] = req.url.split('?')
+      if (chemin === '/' || chemin.includes('.')) return next()
+      const avecBarre = chemin.endsWith('/') ? chemin : `${chemin}/`
+      if (!existsSync(join(publicDir, decodeURIComponent(avecBarre), 'index.html'))) return next()
+      if (avecBarre !== chemin) {
+        res.writeHead(301, { Location: avecBarre + (requete ? `?${requete}` : '') })
+        return res.end()
+      }
+      req.url = `${avecBarre}index.html${requete ? `?${requete}` : ''}`
+      next()
+    })
+  },
+})
+
 export default defineConfig({
-  plugins: [react(), retirerBrouillons()],
+  plugins: [react(), retirerBrouillons(), servirPagesStatiques()],
   server: {
     host: true, // Nécessaire pour exposer le serveur sur le réseau du VPS
     port: 5173,

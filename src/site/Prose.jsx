@@ -27,7 +27,7 @@ const proseVars = {
 const Prose = ({ children, article = false }) => (
   <div
     style={article ? { ...proseVars, fontFamily: 'var(--font-article)' } : proseVars}
-    className="prose prose-lg max-w-[68ch] prose-headings:font-primary prose-headings:tracking-tight prose-h2:mt-12 prose-h2:border-t prose-h2:border-rule prose-h2:pt-4 prose-h2:text-2xl prose-a:decoration-accent prose-a:decoration-2 prose-a:underline-offset-4 prose-pre:border prose-pre:border-rule prose-img:rounded-none"
+    className="prose prose-lg max-w-[68ch] prose-headings:font-primary prose-headings:font-semibold prose-headings:tracking-tight prose-th:bg-paper-2 prose-th:px-3 prose-td:px-3 prose-h2:mt-12 prose-h2:border-t prose-h2:border-rule prose-h2:pt-4 prose-h2:text-2xl prose-a:decoration-accent prose-a:decoration-2 prose-a:underline-offset-4 prose-pre:border prose-pre:border-rule prose-img:rounded-none"
   >
     <Markdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeKatex]}>{children}</Markdown>
   </div>

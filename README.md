@@ -34,6 +34,8 @@ npm run deploy        # construit le site et l'envoie dans /var/www/html
 
 Après l'envoi, vérifier dans un navigateur : `/`, `/blog`, `/cc-sudoku/`, `/cc-sudoku/assistance/`, `/cc-sudoku/confidentialite/`, `/mentions-legales/`.
 
+Le build pré-rend aussi les pages React en HTML (`scripts/prerendre.js`), pour les moteurs de recherche et les aperçus de lien.
+
 nginx sert d'abord un fichier ou un dossier existant (`index.html`), sinon l'application React (`try_files $uri $uri/ /index.html`). C'est ce qui permet aux pages statiques de vivre à côté de l'application.
 
 `build/` n'est pas suivi par git.

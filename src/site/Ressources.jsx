@@ -1,5 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import portfolio from '../contenus/portfolio';
+import { dejaCharge } from './donnees';
+import { traduire, useLangue } from './langue';
 
 // Ressources d'une fiche projet (livrets, vidéos…), lues dans
 // public/portfolio-data/posts/<slug>.json. Sans ce fichier, rien ne s'affiche (HM-10).
@@ -78,7 +81,7 @@ const Video = ({ e }) => {
       </p>
       <p className="mt-1 text-sm text-ink-soft">
         {e.detail}
-        {!e.fichier && e.externe && <> · Google Drive <span className="text-accent">↗</span></>}
+        {!e.fichier && e.externe && <> · Google Drive <ArrowUpRight size={14} strokeWidth={2} className="inline align-[-2px] text-accent" aria-hidden="true" /></>}
       </p>
     </div>
   );
@@ -122,18 +125,22 @@ const Groupe = ({ g, composition }) => (
 );
 
 const Ressources = ({ slug }) => {
+  const langue = useLangue();
   const [charge, setCharge] = useState({ slug: null, groupes: null });
+  // Page pré-rendue : la liste est déjà là (HM-17).
+  const joint = useMemo(() => { const t = dejaCharge(`/portfolio-data/posts/${slug}.json`); return t === undefined ? null : JSON.parse(t).ressources || []; }, [slug]);
   useEffect(() => {
+    if (joint) return undefined;
     let vivant = true;
     fetch(`/portfolio-data/posts/${slug}.json`)
       .then((r) => (r.ok && r.headers.get('content-type')?.includes('json') ? r.json() : Promise.reject()))
       .then((d) => vivant && setCharge({ slug, groupes: d.ressources || [] }))
       .catch(() => vivant && setCharge({ slug, groupes: [] }));
     return () => { vivant = false; };
-  }, [slug]);
-  const groupes = charge.slug === slug ? charge.groupes : null;
+  }, [slug, joint]);
+  const groupes = joint || (charge.slug === slug ? charge.groupes : null);
   if (!groupes?.length) return null;
-  return groupes.map((g) => <Groupe key={g.titre} g={g} composition={portfolio.livrets} />);
+  return traduire(groupes, langue).map((g) => <Groupe key={g.titre} g={g} composition={portfolio.livrets} />);
 };
 
 export default Ressources;

@@ -4,11 +4,18 @@
 //   - phrase : une seule phrase, en taille de sous-titre, qui remplace les trois autres.
 // image : chemin dans public/ ; vide, une case grise tient la place.
 const accueil = {
-  lieu: 'Micro-agence',
+  lieu: 'Studio indépendant',
   titre: 'Expression numérique',
   sousTitre: 'Design et fonctionnalité.',
   texte: "Hammer & Marteau conçoit et développe des applications de bout en bout. Nous transformons une idée en un produit stylé et fonctionnel. Notre approche se veut originale et consiste à concilier la logique numérique et une part d'illogisme romantique.",
   phrase: '',
+  // Traduction validée par Gilles le 15 décembre (HM-30).
+  en: {
+    lieu: 'Independent studio',
+    titre: 'Digital expression',
+    sousTitre: 'Design and function.',
+    texte: 'Hammer & Marteau designs and develops applications from start to finish. We turn an idea into a product that has style and works well. Our approach is our own: it reconciles digital logic with a touch of romantic illogic.',
+  },
   image: '/images/accueil-hero.jpg',
   imageAlt: '',
   imagePosition: '50% 90%',
@@ -27,6 +34,7 @@ const accueil = {
   contact: {
     phrase: 'Un projet, une question, une idée à discuter : un message suffit.',
     email: 'contact@hammer-marteau.com',
+    en: { phrase: 'A project, a question, an idea to discuss: just send a message.' },
   },
 };
 

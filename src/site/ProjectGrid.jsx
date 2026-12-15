@@ -1,10 +1,25 @@
 import { Link } from 'react-router-dom';
+import Tag from './Tag';
+import { chemin, useLangue } from './langue';
+import textes from '../contenus/textes';
+
+// Étiquettes d'un projet, en bleu de Prusse (charte.md : le bleu porte l'information).
+const Etiquettes = ({ tags = [] }) => {
+  const t = textes[useLangue()];
+  return (
+  <ul className="mt-auto flex flex-wrap gap-1.5 pt-2" aria-label={t.etiquettes}>
+    {tags.map((tag) => <li key={tag}><Tag>{tag}</Tag></li>)}
+  </ul>
+  );
+};
 
 // Lien d'un projet : une fiche Markdown (slug) ou une page statique (url).
-const ProjectLink = ({ project, className, children }) =>
-  project.url
+const ProjectLink = ({ project, className, children }) => {
+  const langue = useLangue();
+  return project.url
     ? <a href={project.url} className={className}>{children}</a>
-    : <Link to={`/portfolio/${project.slug}`} className={className}>{children}</Link>;
+    : <Link to={chemin(langue, `/portfolio/${project.slug}`)} className={className}>{children}</Link>;
+};
 
 const Vignette = ({ project, ratio, className = '' }) => (
   <div className={`overflow-hidden bg-paper-2 ${ratio} ${className}`}>
@@ -37,7 +52,7 @@ const Cases = ({ projects }) => (
             {p.year && <span className="text-sm tabular-nums text-ink-soft">{p.year}</span>}
           </div>
           <p className="text-[15px] leading-relaxed text-ink-soft">{p.description}</p>
-          <p className="mt-auto pt-2 text-xs uppercase tracking-[0.08em] text-ink-soft">{p.tags.join(' · ')}</p>
+          <Etiquettes tags={p.tags} />
         </div>
         <Soulignement />
       </ProjectLink>
@@ -61,7 +76,7 @@ const IndexLarge = ({ projects }) => (
             {p.year && <span className="text-sm tabular-nums text-ink-soft">{p.year}</span>}
           </div>
           <p className="max-w-xl text-[15px] leading-relaxed text-ink-soft">{p.description}</p>
-          <p className="mt-auto pt-2 text-xs uppercase tracking-[0.08em] text-ink-soft">{p.tags.join(' · ')}</p>
+          <Etiquettes tags={p.tags} />
         </div>
         <Soulignement />
       </ProjectLink>

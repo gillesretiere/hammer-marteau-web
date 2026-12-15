@@ -3,9 +3,11 @@ import ProjectGrid from '../site/ProjectGrid';
 import useIndex from '../site/useIndex';
 import reglages from '../contenus/portfolio';
 import titre from '../site/titre';
+import { traduire, useLangue } from '../site/langue';
 
 const Portfolio = () => {
-  const projects = useIndex('/portfolio-data/index.json');
+  const langue = useLangue();
+  const projects = traduire(useIndex('/portfolio-data/index.json'), langue);
   return (
     <Container>
       <title>{titre('Portfolio')}</title>

@@ -4,8 +4,10 @@ import ProjectGrid from '../site/ProjectGrid';
 import PostList from '../site/PostList';
 import useIndex from '../site/useIndex';
 import useMaquette from '../site/useMaquette';
-import accueil from '../contenus/accueil';
+import contenuAccueil from '../contenus/accueil';
 import titre from '../site/titre';
+import { chemin, traduire, useLangue } from '../site/langue';
+import textes from '../contenus/textes';
 
 // Une seule image source, carrée. Le cadre change selon la largeur et l'image le remplit
 // en étant recadrée (object-cover) autour de son point d'intérêt (position).
@@ -22,7 +24,9 @@ const ImageHero = ({ src, alt = '', position = '50% 50%', className = '' }) =>
   );
 
 // Tailles du hero : la phrase seule prend la taille du sous-titre.
-const tailleTitre = 'font-primary text-[clamp(2.4rem,7vw,5rem)] font-semibold leading-[1] tracking-[-0.03em] text-ink text-balance';
+// -ml-[0.04em] : alignement optique. À cette taille, l'approche de la première lettre la pousse
+// vers la droite ; le titre recule d'autant pour s'aligner sur le petit texte au-dessus.
+const tailleTitre = 'font-primary -ml-[0.04em] text-[clamp(2.4rem,7vw,5rem)] font-semibold leading-[1] tracking-[-0.03em] text-ink text-balance';
 const tailleSousTitre = 'font-primary text-[clamp(1.25rem,2.6vw,1.9rem)] font-normal leading-snug text-ink text-balance';
 
 // Textes : titre (h1), sous-titre (h2), texte ; ou une phrase seule.
@@ -55,22 +59,25 @@ const Hero = ({ contenu }) => (
 );
 
 const Home = () => {
+  const langue = useLangue();
+  const t = textes[langue];
+  const accueil = traduire(contenuAccueil, langue);
   // Maquette : le panneau permet d'essayer la phrase seule sans toucher au contenu.
   const [forme] = useMaquette('maquette-hero-forme', 'titres');
   const contenu = import.meta.env.DEV && forme === 'phrase'
     ? { ...accueil, phrase: accueil.phrase || 'Des applications, des outils et des écrits, conçus et développés de bout en bout.' }
     : accueil;
-  const projects = useIndex('/portfolio-data/index.json');
+  const projects = traduire(useIndex('/portfolio-data/index.json'), langue);
   const posts = useIndex('/posts/index.json');
   const recent = posts ? [...posts].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, accueil.blog.nombre) : [];
 
   return (
     <Container>
-      <title>{titre()}</title>
+      <title>{titre('', langue)}</title>
       <Hero contenu={contenu} />
 
       <section className="mb-20">
-        <SectionHead title="Portfolio" to="/portfolio" more="Tous les projets" />
+        <SectionHead title="Portfolio" to={chemin(langue, '/portfolio')} more={t.tousProjets} />
         {projects && (
           <ProjectGrid
             projects={projects.filter((p) => p.featured).slice(0, accueil.portfolio.nombre)}
@@ -80,7 +87,8 @@ const Home = () => {
       </section>
 
       <section>
-        <SectionHead title="Blog" to="/blog" more="Tous les articles" />
+        <SectionHead title="Blog" to="/blog" more={t.tousArticles} />
+        {t.noteBlog && <p className="-mt-2 mb-8 text-[15px] text-ink-soft">{t.noteBlog}</p>}
         <PostList posts={recent} composition={accueil.blog.composition} />
       </section>
 
