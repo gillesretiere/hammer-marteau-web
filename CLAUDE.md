@@ -44,6 +44,13 @@ Ce fichier passe le relais entre sessions. Il résume comment Gilles travaille, 
 - Le premier rendu doit être le même au build et chez le lecteur : pas de `localStorage`, de `matchMedia` ni de date locale pendant le rendu (voir `useTheme.jsx` et `dateFr.js`).
 - nginx redirige `/blog` vers `/blog/`, puisque chaque page est un dossier. L'accueil sert aussi de réponse aux adresses inconnues : un script d'`index.html` en vide alors le texte.
 
+## Deux langues (HM-30)
+
+- La langue vient de l'adresse : `/en/…` en anglais, le reste en français (`src/site/langue.js`). Le blog n'existe qu'en français. Pas de redirection selon le navigateur : le lecteur choisit avec « FR / EN » dans l'en-tête.
+- Traductions à côté du français : clé `en` dans `accueil.js`, `portfolio-data/index.json` et `posts/<slug>.json` ; `posts/<slug>.en.md` pour le texte d'une fiche ; `src/contenus/textes.js` pour l'interface. **Un texte français modifié, c'est aussi sa traduction à revoir.** Une fiche sans `.en.md` arrête le build.
+- Mentions légales en anglais : `public/en/legal-notice/`, à tenir en accord avec `public/mentions-legales/`.
+- Le sélecteur est recopié dans l'en-tête des pages `public/cc-sudoku/` (`ChoixLangue.jsx` et `.langues` dans `style.css`) : à modifier ensemble. Le nom du logo s'affiche à partir de 480 px de large, sinon signe seul.
+
 ## Envoi sur le serveur
 
 - `npm run deploy:test` fait une simulation, `npm run deploy` envoie (`scripts/envoyer.sh`). Les deux reconstruisent le site, puis copient `build/` dans `/var/www/html` par SFTP avec lftp.
@@ -67,10 +74,9 @@ Ce fichier passe le relais entre sessions. Il résume comment Gilles travaille, 
 - Mentions légales : journaux nginx gardés 15 jours au plus (rotation quotidienne, 14 archives, HM-18). À garder vrai sur le futur VPS.
 - Réseaux : X (@hammeretmarteau) et GitHub. LinkedIn, Facebook, Instagram et YouTube s'ajouteront quand les comptes existeront.
 
-## Reste à faire (14 décembre)
+## Reste à faire (15 décembre)
 
 - **Changer de VPS** (Debian 11 n'a plus de support) : la carte la plus lourde. À cadrer quand Direction l'aura mise en tête des priorités. Gilles a choisi d'y attendre deux réglages nginx (12 décembre) : les `.woff2`, servis en `application/octet-stream` (les navigateurs les chargent quand même), à déclarer en `font/woff2` ; et la redirection de `www.hammer-marteau.com` vers `hammer-marteau.com`, qui servent aujourd'hui le même site en double. Reporter aussi le réglage de cache.
 - HM-34 et HM-35 : améliorer la page Portfolio et la page CC Sudoku (cartes créées le 15 décembre) ; Gilles en précisera le contenu.
-- HM-30 : version anglaise. À cadrer.
 - HM-26 : recherche dans le blog, plus tard.
 - HM-11 : Gilles reprend l'article « Développer CC Sudoku avec l'IA » quand le skill « Editoriaux » sera prêt (semaine du 14 décembre). Il reste en brouillon d'ici là. HM-2, HM-16, HM-18, HM-20 et HM-28 sont closes depuis le 14 décembre ; la branche `refactoring-claude` est supprimée. Les branches `refonte/lot-a` et `refonte/lot-b`, déjà fusionnées, pourront partir quand Gilles le voudra.

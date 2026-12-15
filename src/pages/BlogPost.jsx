@@ -7,7 +7,7 @@ import Brouillon from '../site/Brouillon';
 import { parseFrontmatter, dropLeadingH1 } from '../site/frontmatter';
 import NotFound from './NotFound';
 import titre from '../site/titre';
-import dateFr from '../site/dateFr';
+import dateTexte from '../site/dateTexte';
 import { dejaCharge } from '../site/donnees';
 
 const corps = (text) => dropLeadingH1(parseFrontmatter(text).body);
@@ -53,7 +53,7 @@ const BlogPost = () => {
               </p>
             )}
             <p className="text-sm tabular-nums text-ink-soft">
-              {dateFr(post.date)}
+              {dateTexte(post.date)}
               {post.readingTime && ` · ${post.readingTime}`}
             </p>
             <h1 className="mt-3 font-primary text-[clamp(2rem,5vw,3.5rem)] font-semibold leading-[1.05] tracking-[-0.02em] text-ink text-balance">

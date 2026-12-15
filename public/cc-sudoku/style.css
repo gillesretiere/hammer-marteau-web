@@ -38,9 +38,9 @@ body {
   font: 17px/1.6 articulat-cf, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   padding: 0 0 48px;
 }
-main, .langue { max-width: 712px; margin: 0 auto; padding: 24px max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); }
+main { max-width: 712px; margin: 0 auto; padding: 24px max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); }
 
-/* En-tête du site, comme src/site/SiteHeader.jsx : signe et nom, Portfolio, Blog, bouton de thème. */
+/* En-tête du site, comme src/site/SiteHeader.jsx : signe et nom, Portfolio, Blog, FR / EN, bouton de thème. */
 header.site { position: sticky; top: 0; z-index: 40; background: var(--paper); border-bottom: 1px solid var(--rule); padding-top: env(safe-area-inset-top); }
 .site-cadre { max-width: 1152px; height: 56px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .marque { display: flex; align-items: center; gap: 8px; height: 44px; flex-shrink: 0; color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 600; letter-spacing: -0.025em; }
@@ -57,7 +57,11 @@ header.site nav a.actif { color: var(--ink); text-decoration: underline 2px var(
 .dark .theme .lune, :root:not(.dark) .theme .soleil { display: none; }
 .aller { position: absolute; left: -9999px; }
 .aller:focus { left: 16px; top: 12px; z-index: 50; background: var(--paper); color: var(--ink); padding: 6px 12px; font-size: 14px; }
-@media (max-width: 379px) { .marque > span { display: none; } }
+/* Sélecteur de langue, comme src/site/ChoixLangue.jsx. */
+.langues { display: flex; align-items: center; font-size: 15px; color: var(--ink-soft); }
+.langues span { padding: 0 4px; font-weight: 600; color: var(--ink); }
+.langues i { font-style: normal; }
+@media (max-width: 479px) { .marque > span { display: none; } }
 @media (min-width: 640px) { header.site nav { gap: 20px; } .site-cadre { padding: 0 24px; } }
 
 /* En-tête de la page : icône de l'app et titre, filet fort dessous (grille et filets). */
@@ -98,6 +102,4 @@ main.presentation header img { width: 88px; height: 88px; border-radius: 20px; }
 /* Les trois temps de l'indice : une simple liste espacée, sans filet ni aplat. */
 .temps { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
 .temps strong { font-weight: 600; }
-.langue { display: block; padding-top: 12px; text-align: right; font-size: 14px; color: var(--ink-soft); text-decoration: underline 1px; text-underline-offset: 4px; }
-.langue + main { padding-top: 8px; }
 main footer a { color: var(--ink-soft); text-decoration: underline 1px currentColor; }

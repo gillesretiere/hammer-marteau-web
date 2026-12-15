@@ -8,7 +8,12 @@
     "url": "/cc-sudoku/",
     "featured": true,
     "imageUrl": "/portfolio-data/images/cc-sudoku.jpg",
-    "imagePosition": "50% 24%"
+    "imagePosition": "50% 24%",
+    "en": {
+      "description": "A sudoku for iPhone and iPad that explains each technique before giving you the answer.",
+      "tags": ["iOS app", "Flutter", "Engine in C"],
+      "url": "/cc-sudoku/en/"
+    }
   },
   {
     "id": "saynetes",
@@ -18,6 +23,10 @@
     "year": "2026",
     "slug": "les-saynetes",
     "featured": true,
-    "imageUrl": "/portfolio-data/images/saynetes.jpg"
+    "imageUrl": "/portfolio-data/images/saynetes.jpg",
+    "en": {
+      "description": "Interactive cards that help people communicate about health when they do not share a language.",
+      "tags": ["React", "Multilingual", "Mediation"]
+    }
   }
 ]

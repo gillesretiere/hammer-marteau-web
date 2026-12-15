@@ -33,14 +33,14 @@ await build({
 const { pages, rendre } = await import(pathToFileURL(join(temp, 'entree-serveur.js')).href)
 const modele = readFileSync(join(sortie, 'index.html'), 'utf8')
 
-for (const { chemin, description, image, type } of pages(lire)) {
+for (const { chemin, description, image, type, versions, langue, region, texteImage } of pages(lire)) {
   const { html, donnees } = rendre(chemin, lire)
   // React place <title> et les préchargements d'images en tête du texte : leur place est dans <head>.
   const tete = html.match(/^(?:<link[^>]*>|<title>[^<]*<\/title>)*/)[0]
   const corps = html.slice(tete.length)
   const titre = html.match(/<title>([^<]*)<\/title>/)?.[1]
   if (!titre) throw new Error(`Pré-rendu : pas de titre pour ${chemin}`)
-  if (corps.includes('Chargement…') || corps.includes('Erreur 404')) throw new Error(`Pré-rendu : contenu manquant pour ${chemin}`)
+  if (['Chargement…', 'Erreur 404', 'Loading…', 'Error 404'].some((t) => corps.includes(t))) throw new Error(`Pré-rendu : contenu manquant pour ${chemin}`)
 
   let page = modele
   page = remplacer(page, /<title>[^<]*<\/title>/, `<title>${titre}</title>`)
@@ -51,12 +51,19 @@ for (const { chemin, description, image, type } of pages(lire)) {
     page = remplacer(page, /<meta name="description" content="[^"]*"/, `<meta name="description" content="${echapper(description)}"`)
     page = remplacer(page, /<meta property="og:description" content="[^"]*"/, `<meta property="og:description" content="${echapper(description)}"`)
   }
+  // Version anglaise (HM-30) : langue de la page et de l'aperçu de lien.
+  if (langue) page = remplacer(page, /<html lang="fr"/, `<html lang="${langue}"`)
+  if (region) page = remplacer(page, /<meta property="og:locale" content="[^"]*"/, `<meta property="og:locale" content="${region}"`)
+  if (texteImage) page = remplacer(page, /<meta property="og:image:alt" content="[^"]*"/, `<meta property="og:image:alt" content="${echapper(texteImage)}"`)
   if (image) {
     page = remplacer(page, /<meta property="og:image" content="[^"]*"/, `<meta property="og:image" content="${SITE}${image}"`)
     // Dimensions et texte de l'image commune : faux pour une autre image.
     page = page.replace(/\s*<meta property="og:image:(?:width|height|alt)"[^>]*>/g, '')
   }
-  const liens = (tete.match(/<link[^>]*>/g) || []).join('\n    ')
+  const liens = [
+    ...Object.entries(versions || {}).map(([l, c]) => `<link rel="alternate" hreflang="${l}" href="${SITE}${c}" />`),
+    ...(tete.match(/<link[^>]*>/g) || []),
+  ].join('\n    ')
   page = remplacer(page, /<\/head>/, `  <link rel="canonical" href="${SITE}${chemin}" />\n    ${liens}\n  </head>`)
   // « < » protégé : un article qui contiendrait </script> ne peut pas fermer la balise.
   const json = JSON.stringify(donnees).replace(/</g, '\\u003c')

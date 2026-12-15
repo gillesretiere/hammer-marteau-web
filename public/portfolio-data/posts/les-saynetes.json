@@ -2,16 +2,19 @@
   "ressources": [
     {
       "titre": "Livrets",
+      "en": {"titre": "Booklets", "intro": "Each saynète is also an illustrated A5 booklet, to print or to hand to the patient, in several languages. PDF files of about 3 MB."},
       "format": "livret",
       "intro": "Chaque saynète existe en livret A5 illustré, à imprimer ou à remettre au patient, dans plusieurs langues. PDF d'environ 3 Mo.",
       "saynetes": [
         {
           "titre": "Chez le médecin",
+          "en": {"titre": "At the doctor's", "sujet": "The family doctor tells the patient about the illness."},
           "sujet": "L'annonce de la maladie par le médecin traitant.",
           "image": "/portfolio-data/images/saynetes/livret-fr.jpg",
           "livrets": [
             {
               "langue": "Français",
+              "en": { "langue": "French", "taille": "3 MB" },
               "lang": "fr",
               "titre": "Diabète – Chez le médecin",
               "url": "/assets/livrets/SNDB-01-FR.pdf",
@@ -19,6 +22,7 @@
             },
             {
               "langue": "Anglais",
+              "en": { "langue": "English", "taille": "3 MB" },
               "lang": "en",
               "titre": "Diabetes – At the doctor's",
               "url": "/assets/livrets/SNDB-01-EN.pdf",
@@ -26,6 +30,7 @@
             },
             {
               "langue": "Espagnol",
+              "en": { "langue": "Spanish", "taille": "3 MB" },
               "lang": "es",
               "titre": "Diabetes – En el médico",
               "url": "/assets/livrets/SNDB-01-ES.pdf",
@@ -33,6 +38,7 @@
             },
             {
               "langue": "Portugais",
+              "en": { "langue": "Portuguese", "taille": "3 MB" },
               "lang": "pt",
               "titre": "Diabetes – No médico",
               "url": "/assets/livrets/SNDB-01-PT.pdf",
@@ -40,6 +46,7 @@
             },
             {
               "langue": "Roumain",
+              "en": { "langue": "Romanian", "taille": "3 MB" },
               "lang": "ro",
               "titre": "Diabet – La doctor",
               "url": "/assets/livrets/SNDB-01-RO.pdf",
@@ -47,6 +54,7 @@
             },
             {
               "langue": "Russe",
+              "en": { "langue": "Russian", "taille": "3 MB" },
               "lang": "ru",
               "titre": "Диабет – У врача",
               "url": "/assets/livrets/SNDB-01-RU.pdf",
@@ -54,6 +62,7 @@
             },
             {
               "langue": "Arabe",
+              "en": { "langue": "Arabic", "taille": "3 MB" },
               "lang": "ar",
               "titre": "السكري عند الطبيب",
               "url": "/assets/livrets/SNDB-01-AR.pdf",
@@ -63,11 +72,13 @@
         },
         {
           "titre": "À la pharmacie",
+          "en": {"titre": "At the pharmacy", "sujet": "The pharmacist hands over the medicines and explains the treatment."},
           "sujet": "La remise des médicaments et l'explication du traitement.",
           "image": "/portfolio-data/images/saynetes/livret-pharmacie-pt.jpg",
           "livrets": [
             {
               "langue": "Portugais",
+              "en": { "langue": "Portuguese", "taille": "3 MB" },
               "lang": "pt",
               "titre": "Diabetes – Na farmácia",
               "url": "/assets/livrets/SNDB-02-PT.pdf",
@@ -79,16 +90,19 @@
     },
     {
       "titre": "Vidéos",
+      "en": {"titre": "Videos"},
       "format": "video",
       "elements": [
         {
           "titre": "Présentation de l'application",
+          "en": {"titre": "Introducing the application", "detail": "1 min 34 s · Adobe Express and Premiere Pro"},
           "detail": "1 min 34 · Adobe Express et Premiere Pro",
           "image": "/portfolio-data/images/saynetes/video.jpg",
           "fichier": "/assets/video/saynetes-presentation.mp4"
         },
         {
           "titre": "Clip pour les réseaux sociaux",
+          "en": {"titre": "Clip for social media"},
           "detail": "34 s · Premiere Pro",
           "image": "/portfolio-data/images/saynetes/clip.jpg",
           "ratio": "1/1",
