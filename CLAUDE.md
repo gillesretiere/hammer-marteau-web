@@ -25,7 +25,7 @@ Ce fichier passe le relais entre sessions. Il résume comment Gilles travaille, 
 
 ## Le dépôt
 
-- Vite + React 19 + react-router 7 + Tailwind 3. Branche principale : `main`. Les lots A et B y sont fusionnés par pull request (#1 le 22 novembre, #2 le 28 novembre). Branche de travail : `refonte/lot-c`, partie de `main`.
+- Vite + React 19 + react-router 7 + Tailwind 3. Branche principale : `main`. Les lots A, B et C y sont fusionnés par pull request (#1 le 22 novembre, #2 le 28 novembre, #3 le 15 décembre). Branche de travail : `refonte/lot-d`, partie de `main`.
 - `npm run dev` lance le site sur le port 5173. Un proxy y fait venir les livrets et les vidéos depuis le site en ligne.
 - Contenu de l'accueil : `src/contenus/accueil.js`. Réglages du portfolio et du blog : `src/contenus/portfolio.js` et `blog.js`. Réseaux sociaux : `reseaux.js`.
 - Fiche projet avec livrets et vidéos : `public/portfolio-data/posts/<slug>.json`, affiché par `src/site/Ressources.jsx`.
