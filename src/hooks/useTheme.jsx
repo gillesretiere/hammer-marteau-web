@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useContext, useEffect, useSyncExternalStore } from 'react';
 
 // Thème clair ou sombre (HM-8).
 // Par défaut, le site suit le réglage de l'appareil, y compris s'il change pendant la visite.
@@ -14,31 +14,42 @@ const ecrire = (v) => {
   try { v ? localStorage.setItem(CLE, v) : localStorage.removeItem(CLE); } catch { /* sans stockage */ }
 };
 
+
+// Le choix vit hors de React : une page pré-rendue (HM-17) est écrite en clair, sans connaître le lecteur.
+// useSyncExternalStore reprend ce clair au premier rendu, puis passe aussitôt à la vraie valeur.
+let choix = typeof window === 'undefined' ? null : lire();
+const abonnes = new Set();
+const abonnerChoix = (f) => { abonnes.add(f); return () => abonnes.delete(f); };
+const changerChoix = (v) => { choix = v; ecrire(v); abonnes.forEach((f) => f()); };
+
+const systemeSombre = () => window.matchMedia(requete).matches;
+const abonnerSysteme = (f) => {
+  const mq = window.matchMedia(requete);
+  mq.addEventListener('change', f);
+  return () => mq.removeEventListener('change', f);
+};
+
+const estSombre = () => (choix ? choix === 'dark' : systemeSombre());
+const abonner = (f) => {
+  const fins = [abonnerChoix(f), abonnerSysteme(f)];
+  return () => fins.forEach((fin) => fin());
+};
+
 const ThemeContext = createContext();
 
 export const ThemeProvider = ({ children }) => {
-  const [choix, setChoix] = useState(lire);
-  const [systemeSombre, setSystemeSombre] = useState(() => window.matchMedia(requete).matches);
+  const isDark = useSyncExternalStore(abonner, estSombre, () => false);
 
+  // estSombre() et non isDark : au premier rendu d'une page pré-rendue, isDark vaut encore « clair »
+  // et retirerait la classe posée par index.html, d'où un éclair blanc.
   useEffect(() => {
-    const mq = window.matchMedia(requete);
-    const suivre = (e) => setSystemeSombre(e.matches);
-    mq.addEventListener('change', suivre);
-    return () => mq.removeEventListener('change', suivre);
-  }, []);
-
-  const isDark = choix ? choix === 'dark' : systemeSombre;
-
-  useEffect(() => {
-    document.documentElement.classList.toggle('dark', isDark);
+    document.documentElement.classList.toggle('dark', estSombre());
   }, [isDark]);
 
   const toggleTheme = () => {
     const voulu = isDark ? 'light' : 'dark';
-    const commeSysteme = (voulu === 'dark') === systemeSombre;
-    const nouveau = commeSysteme ? null : voulu;
-    ecrire(nouveau);
-    setChoix(nouveau);
+    const commeSysteme = (voulu === 'dark') === systemeSombre();
+    changerChoix(commeSysteme ? null : voulu);
   };
 
   return (

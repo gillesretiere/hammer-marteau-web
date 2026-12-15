@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import Container from '../site/Container';
@@ -8,6 +8,7 @@ import { parseFrontmatter, dropLeadingH1 } from '../site/frontmatter';
 import NotFound from './NotFound';
 import Ressources from '../site/Ressources';
 import titre from '../site/titre';
+import { dejaCharge } from '../site/donnees';
 
 const Fact = ({ label, children }) => (
   <div className="border-b border-rule py-3 sm:border-b-0 sm:border-l sm:px-5 sm:first:border-l-0 sm:first:pl-0">
@@ -21,16 +22,19 @@ const ProjectDetail = () => {
   const index = useIndex('/portfolio-data/index.json');
   // Fiche chargée, rangée avec son slug : une autre fiche en cours de chargement vaut null.
   const [loaded, setLoaded] = useState({ slug: null, doc: null });
-  const doc = loaded.slug === slug ? loaded.doc : null; // null = chargement, false = introuvable
+  // Page pré-rendue : la fiche est déjà là (HM-17).
+  const joint = useMemo(() => { const t = dejaCharge(`/portfolio-data/posts/${slug}.md`); return t === undefined ? null : parseFrontmatter(t); }, [slug]);
+  const doc = joint || (loaded.slug === slug ? loaded.doc : null); // null = chargement, false = introuvable
 
   useEffect(() => {
+    if (joint) return undefined;
     let vivant = true;
     fetch(`/portfolio-data/posts/${slug}.md`)
       .then((r) => (r.ok && !r.headers.get('content-type')?.includes('text/html') ? r.text() : Promise.reject()))
       .then((text) => vivant && setLoaded({ slug, doc: parseFrontmatter(text) }))
       .catch(() => vivant && setLoaded({ slug, doc: false }));
     return () => { vivant = false; };
-  }, [slug]);
+  }, [slug, joint]);
 
   if (doc === false) return <NotFound />;
   if (!doc) return <Container className="py-24 text-ink-soft">Chargement…</Container>;

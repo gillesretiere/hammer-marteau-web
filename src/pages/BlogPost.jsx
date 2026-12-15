@@ -7,24 +7,31 @@ import Brouillon from '../site/Brouillon';
 import { parseFrontmatter, dropLeadingH1 } from '../site/frontmatter';
 import NotFound from './NotFound';
 import titre from '../site/titre';
+import dateFr from '../site/dateFr';
+import { dejaCharge } from '../site/donnees';
+
+const corps = (text) => dropLeadingH1(parseFrontmatter(text).body);
 
 const BlogPost = () => {
   const { slug } = useParams();
   const posts = useIndex('/posts/index.json');
   const post = posts?.find((p) => p.id === slug);
   const [loaded, setLoaded] = useState({ slug: null, body: null });
-  const body = loaded.slug === slug ? loaded.body : null; // null = chargement, false = introuvable
   const fileName = post?.fileName;
+  // Page pré-rendue : le texte est déjà là (HM-17).
+  const texteJoint = dejaCharge(fileName && `/posts/${fileName}`);
+  const joint = texteJoint === undefined ? null : corps(texteJoint);
+  const body = joint ?? (loaded.slug === slug ? loaded.body : null); // null = chargement, false = introuvable
 
   useEffect(() => {
-    if (!fileName) return undefined;
+    if (!fileName || joint !== null) return undefined;
     let vivant = true;
     fetch(`/posts/${fileName}`)
       .then((r) => (r.ok ? r.text() : Promise.reject()))
-      .then((text) => vivant && setLoaded({ slug, body: dropLeadingH1(parseFrontmatter(text).body) }))
+      .then((text) => vivant && setLoaded({ slug, body: corps(text) }))
       .catch(() => vivant && setLoaded({ slug, body: false }));
     return () => { vivant = false; };
-  }, [slug, fileName]);
+  }, [slug, fileName, joint]);
 
   if (posts && !post) return <NotFound />;
 
@@ -46,7 +53,7 @@ const BlogPost = () => {
               </p>
             )}
             <p className="text-sm tabular-nums text-ink-soft">
-              {new Date(post.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}
+              {dateFr(post.date)}
               {post.readingTime && ` · ${post.readingTime}`}
             </p>
             <h1 className="mt-3 font-primary text-[clamp(2rem,5vw,3.5rem)] font-semibold leading-[1.05] tracking-[-0.02em] text-ink text-balance">

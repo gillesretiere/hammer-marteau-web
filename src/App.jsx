@@ -15,10 +15,9 @@ import AccentSwitcher from './site/AccentSwitcher';
 // Vers une page statique (hors application React) : rechargement complet.
 const GoStatic = ({ to }) => { window.location.replace(to); return null; };
 
-function App() {
-  return (
+// Tout le site, sans le routeur : le navigateur et le pré-rendu (entree-serveur.jsx) ont chacun le leur.
+export const Contenu = () => (
     <ThemeProvider>
-      <Router>
         <div className="flex min-h-screen flex-col bg-paper text-ink">
           <SiteHeader />
           <main id="contenu" tabIndex={-1} className="flex-grow focus:outline-none">
@@ -35,9 +34,9 @@ function App() {
           <SiteFooter />
           {import.meta.env.DEV && <AccentSwitcher />}
         </div>
-      </Router>
     </ThemeProvider>
-  );
-}
+);
+
+const App = () => <Router><Contenu /></Router>;
 
 export default App;

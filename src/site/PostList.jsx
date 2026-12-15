@@ -1,9 +1,7 @@
 import { Link } from 'react-router-dom';
 import Brouillon from './Brouillon';
 import { estBrouillon } from './useIndex';
-
-const dateFr = (iso) =>
-  new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+import dateFr from './dateFr';
 
 const Titre = ({ children, className = '' }) => (
   <h3 className={`font-primary font-semibold leading-snug tracking-tight text-ink group-hover:underline group-hover:decoration-accent group-hover:decoration-2 group-hover:underline-offset-4 ${className}`}>

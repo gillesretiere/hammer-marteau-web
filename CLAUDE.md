@@ -37,6 +37,13 @@ Ce fichier passe le relais entre sessions. Il résume comment Gilles travaille, 
 - Dans `public/posts/index.json`, l'entrée `"statut": "brouillon"` montre l'article avec `npm run dev`, avec une étiquette, et le retire du build : de la liste comme du fichier. Sans ce champ, l'article est publié.
 - « Développer CC Sudoku avec l'IA » est un brouillon : un premier jet écrit par Claude, que Gilles réécrit. Le commentaire « PREMIER JET » sera retiré quand il aura fini.
 
+## Pré-rendu (HM-17)
+
+- `npm run build` enchaîne Vite puis `scripts/prerendre.js`, qui écrit `build/<page>/index.html` pour chaque page React : texte complet, titre, description, image de partage, adresse canonique. Les articles et les fiches viennent des `index.json` ; une nouvelle page fixe s'ajoute dans `pages` de `src/entree-serveur.jsx`.
+- Les fichiers lus par une page sont joints à son HTML. Un composant qui charge un fichier de `public/` doit d'abord essayer `dejaCharge` (`src/site/donnees.js`), puis faire son `fetch` ; sinon le build s'arrête sur « contenu manquant » ou la page sort incomplète.
+- Le premier rendu doit être le même au build et chez le lecteur : pas de `localStorage`, de `matchMedia` ni de date locale pendant le rendu (voir `useTheme.jsx` et `dateFr.js`).
+- nginx redirige `/blog` vers `/blog/`, puisque chaque page est un dossier. L'accueil sert aussi de réponse aux adresses inconnues : un script d'`index.html` en vide alors le texte.
+
 ## Envoi sur le serveur
 
 - `npm run deploy:test` fait une simulation, `npm run deploy` envoie (`scripts/envoyer.sh`). Les deux reconstruisent le site, puis copient `build/` dans `/var/www/html` par SFTP avec lftp.
@@ -63,10 +70,7 @@ Ce fichier passe le relais entre sessions. Il résume comment Gilles travaille, 
 ## Reste à faire (14 décembre)
 
 - **Changer de VPS** (Debian 11 n'a plus de support) : la carte la plus lourde. À cadrer quand Direction l'aura mise en tête des priorités. Gilles a choisi d'y attendre deux réglages nginx (12 décembre) : les `.woff2`, servis en `application/octet-stream` (les navigateurs les chargent quand même), à déclarer en `font/woff2` ; et la redirection de `www.hammer-marteau.com` vers `hammer-marteau.com`, qui servent aujourd'hui le même site en double. Reporter aussi le réglage de cache.
-- HM-17 : pré-rendu des pages React, pour le référencement et les aperçus de lien. À cadrer.
+- HM-34 et HM-35 : améliorer la page Portfolio et la page CC Sudoku (cartes créées le 15 décembre) ; Gilles en précisera le contenu.
 - HM-30 : version anglaise. À cadrer.
 - HM-26 : recherche dans le blog, plus tard.
 - HM-11 : Gilles reprend l'article « Développer CC Sudoku avec l'IA » quand le skill « Editoriaux » sera prêt (semaine du 14 décembre). Il reste en brouillon d'ici là. HM-2, HM-16, HM-18, HM-20 et HM-28 sont closes depuis le 14 décembre ; la branche `refactoring-claude` est supprimée. Les branches `refonte/lot-a` et `refonte/lot-b`, déjà fusionnées, pourront partir quand Gilles le voudra.
-- La présentation de la page Blog parle encore d'« inclusion en santé numérique » : à revoir avec Gilles.
-- Retirer Artifex CF du kit Adobe Fonts (Gilles, sur fonts.adobe.com) : le site ne l'utilise plus.
-- Les descriptions de `index.html` disent « applications, sites, livrets et vidéos » ; la charte dit « jeux et applications numériques ». À aligner si Gilles le souhaite.

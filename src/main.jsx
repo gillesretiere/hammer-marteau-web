@@ -7,8 +7,13 @@ import '@fontsource/source-serif-4/latin-400-italic.css'
 import '@fontsource/source-serif-4/latin-600.css'
 import './index.css'
 
-ReactDOM.createRoot(document.getElementById('root')).render(
+const racine = document.getElementById('root')
+const app = (
   <React.StrictMode>
     <App />
-  </React.StrictMode>,
+  </React.StrictMode>
 )
+
+// Page pré-rendue (HM-17) : React reprend le HTML en place. Sinon (npm run dev, adresse inconnue), il part de zéro.
+if (racine.hasChildNodes()) ReactDOM.hydrateRoot(racine, app)
+else ReactDOM.createRoot(racine).render(app)
