@@ -3,7 +3,7 @@
 // intro : phrase sous le titre ; vide, elle disparaît.
 const blog = {
   composition: 'liste',
-  intro: "Écrits courts et retours d'expérience sur l'expression numérique, le multilinguisme et l'inclusion en santé numérique.",
+  intro: "Écrits courts et retours d'expérience sur l'expression numérique et le multilinguisme.",
 };
 
 export default blog;
