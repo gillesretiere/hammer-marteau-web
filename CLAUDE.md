@@ -25,7 +25,7 @@ Ce fichier passe le relais entre sessions. Il résume comment Gilles travaille, 
 
 ## Le dépôt
 
-- Vite + React 19 + react-router 7 + Tailwind 3. Branche principale : `main`. Les lots A, B et C y sont fusionnés par pull request (#1 le 22 novembre, #2 le 28 novembre, #3 le 15 décembre). Branche de travail : `refonte/lot-d`, partie de `main`.
+- Vite + React 19 + react-router 7 + Tailwind 3. Branche principale : `main`. Les lots A, B, C et D y sont fusionnés par pull request (#1 à #4, le dernier le 15 décembre) et leurs branches supprimées. Branche en cours : `article/hm-11-sudoku`, partie de `main`, à fusionner.
 - `npm run dev` lance le site sur le port 5173. Un proxy y fait venir les livrets et les vidéos depuis le site en ligne.
 - Contenu de l'accueil : `src/contenus/accueil.js`. Réglages du portfolio et du blog : `src/contenus/portfolio.js` et `blog.js`. Réseaux sociaux : `reseaux.js`.
 - Fiche projet avec livrets et vidéos : `public/portfolio-data/posts/<slug>.json`, affiché par `src/site/Ressources.jsx`.
@@ -35,7 +35,15 @@ Ce fichier passe le relais entre sessions. Il résume comment Gilles travaille, 
 ## Brouillons (HM-28)
 
 - Dans `public/posts/index.json`, l'entrée `"statut": "brouillon"` montre l'article avec `npm run dev`, avec une étiquette, et le retire du build : de la liste comme du fichier. Sans ce champ, l'article est publié.
-- « Développer CC Sudoku avec l'IA » est un brouillon : un premier jet écrit par Claude, que Gilles réécrit. Le commentaire « PREMIER JET » sera retiré quand il aura fini.
+- Aucun brouillon en cours. « Développer CC Sudoku avec l'IA » est abandonné, remplacé le 22 décembre par « Résoudre un sudoku en apprenant les techniques » (HM-11).
+
+## Nouvel article livré par REDA
+
+- Le skill « redaction » livre un dossier par article dans `~/Dev/REDA/<adresse>/` : `<adresse>.md`, `images/` et `mise-en-ligne.md`.
+- **Lire `mise-en-ligne.md` à chaque article** : titre, adresse, résumé, temps de lecture, tags et couverture servent à remplir `public/posts/index.json`, avec `"statut": "brouillon"`. Regarder aussi ses « Points à vérifier ». Il reste dans REDA : copié dans `public/`, il partirait en ligne.
+- Copier l'article dans `public/posts/` et les images dans `public/posts/images/`, dossier commun à tous les articles : vérifier qu'aucun nom n'est déjà pris. Dans le Markdown, les adresses commencent par `/posts/images/`.
+- Ouvrir chaque image, puis la page en local, sur ordinateur et sur téléphone. À partir de 640 px de large, les images sont limitées à 450 px de haut (`src/site/Prose.jsx`) : une capture haute y devient étroite, son texte doit rester lisible.
+- Un article retiré d'`index.json` n'est plus reconnu comme brouillon : sortir aussi son fichier de `public/posts/`, sinon il part en ligne.
 
 ## Pré-rendu (HM-17)
 
@@ -75,8 +83,8 @@ Ce fichier passe le relais entre sessions. Il résume comment Gilles travaille, 
 - Mentions légales : journaux nginx gardés 15 jours au plus (rotation quotidienne, 14 archives, HM-18). À garder vrai sur le futur VPS.
 - Réseaux : X (@hammeretmarteau) et GitHub. LinkedIn, Facebook, Instagram et YouTube s'ajouteront quand les comptes existeront.
 
-## Reste à faire (15 décembre)
+## Reste à faire (22 décembre)
 
 - **Changer de VPS** (Debian 11 n'a plus de support) : la carte la plus lourde. À cadrer quand Direction l'aura mise en tête des priorités. Gilles a choisi d'y attendre deux réglages nginx (12 décembre) : les `.woff2`, servis en `application/octet-stream` (les navigateurs les chargent quand même), à déclarer en `font/woff2` ; et la redirection de `www.hammer-marteau.com` vers `hammer-marteau.com`, qui servent aujourd'hui le même site en double. Reporter aussi le réglage de cache.
 - HM-26 : recherche dans le blog, plus tard.
-- HM-11 : Gilles reprend l'article « Développer CC Sudoku avec l'IA » quand le skill « Editoriaux » sera prêt (semaine du 14 décembre). Il reste en brouillon d'ici là. HM-2, HM-16, HM-18, HM-20 et HM-28 sont closes depuis le 14 décembre ; la branche `refactoring-claude` est supprimée. Les branches `refonte/lot-a` et `refonte/lot-b`, déjà fusionnées, pourront partir quand Gilles le voudra.
+- HM-11 : article sur le sudoku publié le 22 décembre. Sa dernière capture (`sudoku-4-indice.png`) et son texte alternatif ont été refaits ici d'après l'iPhone : ne pas les remplacer par ceux de REDA, restés sur l'iPad.

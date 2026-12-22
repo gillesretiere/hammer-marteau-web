@@ -1,19 +1,21 @@
 [
   {
-    "id": "developper-cc-sudoku-avec-ia",
-    "statut": "brouillon",
-    "title": "Développer CC Sudoku avec l'IA",
-    "date": "2026-11-23",
-    "excerpt": "Trois semaines pour passer d'un prototype à une app iPhone et iPad, avec une IA qui écrit le code et un humain qui décide.",
-    "fileName": "developper-cc-sudoku-avec-ia.md",
+    "id": "resoudre-un-sudoku-techniques",
+    "title": "Résoudre un sudoku en apprenant les techniques",
+    "date": "2026-12-22",
+    "excerpt": "Une grille bloquée, vingt-cinq cases vides, et une technique pour repartir sans deviner : la paire nue, expliquée pas à pas sur un exemple réel.",
+    "fileName": "resoudre-un-sudoku-techniques.md",
     "tags": [
-      "IA",
       "Sudoku",
-      "Développement"
+      "Techniques de sudoku",
+      "Paire nue",
+      "Candidats",
+      "Logique",
+      "CC Sudoku"
     ],
-    "readingTime": "6 min",
-    "cover": "/portfolio-data/images/cc-sudoku.jpg",
-    "coverPosition": "50% 32%"
+    "readingTime": "4 min",
+    "cover": "/posts/images/sudoku-0-couverture.png",
+    "coverPosition": "50% 50%"
   },
   {
     "id": "ecrivain-face-ia",
