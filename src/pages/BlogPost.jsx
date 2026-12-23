@@ -64,11 +64,12 @@ const BlogPost = () => {
             {body === null && <p className="text-ink-soft">Chargement…</p>}
             {body === false && <p className="text-ink-soft">Article introuvable.</p>}
             {/* Illustration en tête d'article, sur la largeur de la colonne de texte, cadrée en 3/2 (HM-27).
-                coverPosition (facultatif, dans posts/index.json) choisit la partie gardée, centre par défaut. */}
+                coverPosition (facultatif, dans posts/index.json) choisit la partie gardée, centre par défaut.
+                coverAlt (facultatif) décrit l'image pour les lecteurs d'écran. */}
             {body && post.cover && (
               <div className="prose prose-lg mb-10 max-w-[68ch]" style={{ fontFamily: 'var(--font-article)' }}>
                 <div className="aspect-[3/2] overflow-hidden bg-paper-2">
-                  <img src={post.cover} alt="" className="!my-0 h-full w-full object-cover" style={{ objectPosition: post.coverPosition || '50% 50%' }} />
+                  <img src={post.cover} alt={post.coverAlt || ''} className="!my-0 h-full w-full object-cover" style={{ objectPosition: post.coverPosition || '50% 50%' }} />
                 </div>
               </div>
             )}
