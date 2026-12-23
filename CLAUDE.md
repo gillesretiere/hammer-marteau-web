@@ -25,7 +25,7 @@ Ce fichier passe le relais entre sessions. Il résume comment Gilles travaille, 
 
 ## Le dépôt
 
-- Vite + React 19 + react-router 7 + Tailwind 3. Branche principale : `main`. Les lots A, B, C et D y sont fusionnés par pull request (#1 à #4, le dernier le 15 décembre) et leurs branches supprimées. Branche en cours : `article/hm-11-sudoku`, partie de `main`, à fusionner.
+- Vite + React 19 + react-router 7 + Tailwind 3. Branche principale : `main`. Tout y arrive par pull request (lots A à D, puis l'article HM-11, #1 à #5), et la branche est supprimée après la fusion. Partir de `main` pour chaque nouveau travail.
 - `npm run dev` lance le site sur le port 5173. Un proxy y fait venir les livrets et les vidéos depuis le site en ligne.
 - Contenu de l'accueil : `src/contenus/accueil.js`. Réglages du portfolio et du blog : `src/contenus/portfolio.js` et `blog.js`. Réseaux sociaux : `reseaux.js`.
 - Fiche projet avec livrets et vidéos : `public/portfolio-data/posts/<slug>.json`, affiché par `src/site/Ressources.jsx`.
@@ -40,7 +40,7 @@ Ce fichier passe le relais entre sessions. Il résume comment Gilles travaille, 
 ## Nouvel article livré par REDA
 
 - Le skill « redaction » livre un dossier par article dans `~/Dev/REDA/<adresse>/` : `<adresse>.md`, `images/` et `mise-en-ligne.md`.
-- **Lire `mise-en-ligne.md` à chaque article** : titre, adresse, résumé, temps de lecture, tags et couverture servent à remplir `public/posts/index.json`, avec `"statut": "brouillon"`. Regarder aussi ses « Points à vérifier ». Il reste dans REDA : copié dans `public/`, il partirait en ligne.
+- **Lire `mise-en-ligne.md` à chaque article** : titre, adresse, résumé, temps de lecture, tags et couverture servent à remplir `public/posts/index.json`, avec `"statut": "brouillon"`. Ajouter `coverAlt`, le texte alternatif de la couverture : décrire ce que l'image montre. Regarder aussi ses « Points à vérifier ». Il reste dans REDA : copié dans `public/`, il partirait en ligne.
 - Copier l'article dans `public/posts/` et les images dans `public/posts/images/`, dossier commun à tous les articles : vérifier qu'aucun nom n'est déjà pris. Dans le Markdown, les adresses commencent par `/posts/images/`.
 - Ouvrir chaque image, puis la page en local, sur ordinateur et sur téléphone. À partir de 640 px de large, les images sont limitées à 450 px de haut (`src/site/Prose.jsx`) : une capture haute y devient étroite, son texte doit rester lisible.
 - Un article retiré d'`index.json` n'est plus reconnu comme brouillon : sortir aussi son fichier de `public/posts/`, sinon il part en ligne.
