@@ -15,10 +15,11 @@ const accueil = {
     titre: 'Digital expression',
     sousTitre: 'Design and function.',
     texte: 'Hammer & Marteau designs and develops applications from start to finish. We turn an idea into a product that has style and works well. Our approach is our own: it reconciles digital logic with a touch of romantic illogic.',
+    imageAlt: 'A grey cuckoo with an orange throat, mounted on a spring, bursts out of a sudoku grid, tearing the paper. Two musical notes fly off.',
   },
-  image: '/images/accueil-hero.jpg',
-  imageAlt: '',
-  imagePosition: '50% 90%',
+  image: '/images/accueil-coucou.webp',
+  imageAlt: "Un coucou gris à gorge orange, monté sur un ressort, jaillit d'une grille de sudoku en déchirant la feuille. Deux notes de musique s'envolent.",
+  imagePosition: '50% 50%',
 
   // Section portfolio (HM-21).
   // composition : 'cases' (cases espacées) ou 'index' (une ligne par projet).
