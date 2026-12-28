@@ -9,10 +9,11 @@ import titre from '../site/titre';
 import { chemin, traduire, useLangue } from '../site/langue';
 import textes from '../contenus/textes';
 
-// Une seule image source, carrée. Le cadre change selon la largeur et l'image le remplit
-// en étant recadrée (object-cover) autour de son point d'intérêt (position).
+// Une seule image source, carrée, montrée entière à toutes les largeurs : son fond est
+// transparent, une coupe se verrait. Sur tablette, sa largeur est limitée à 28rem.
+// Une image non carrée serait recadrée (object-cover) autour de son point d'intérêt (position).
 // Sans image, une case grise tient la place (HM-20).
-const cadre = 'aspect-[4/3] sm:aspect-[16/9] lg:aspect-square';
+const cadre = 'aspect-square sm:max-w-md lg:max-w-none';
 
 const ImageHero = ({ src, alt = '', position = '50% 50%', className = '' }) =>
   src ? (
