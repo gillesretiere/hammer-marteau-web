@@ -1,21 +1,5 @@
 [
   {
-    "id": "cc-sudoku",
-    "title": "CC Sudoku",
-    "description": "Un sudoku pour iPhone et iPad qui explique chaque technique avant de donner la réponse.",
-    "tags": ["App iOS", "Flutter", "Moteur en C"],
-    "year": "2026",
-    "url": "/cc-sudoku/",
-    "featured": true,
-    "imageUrl": "/portfolio-data/images/cc-sudoku-spring-2.jpg",
-    "imagePosition": "50% 24%",
-    "en": {
-      "description": "A sudoku for iPhone and iPad that explains each technique before giving you the answer.",
-      "tags": ["iOS app", "Flutter", "Engine in C"],
-      "url": "/cc-sudoku/en/"
-    }
-  },
-  {
     "id": "saynetes",
     "title": "Les Saynètes",
     "description": "Cartes interactives aidant à communiquer avec les populations allophones sur des sujets de santé.",
@@ -27,6 +11,22 @@
     "en": {
       "description": "Interactive cards that help people communicate about health when they do not share a language.",
       "tags": ["React", "Multilingual", "Mediation"]
+    }
+  },
+  {
+    "id": "cc-sudoku",
+    "title": "CC Sudoku",
+    "description": "Un sudoku pour iPhone et iPad qui explique chaque technique avant de donner la réponse.",
+    "tags": ["App iOS", "Flutter", "Moteur en C"],
+    "year": "2026",
+    "url": "/cc-sudoku/",
+    "featured": true,
+    "imageUrl": "/portfolio-data/images/cc-sudoku-coucou.webp",
+    "imagePosition": "50% 36%",
+    "en": {
+      "description": "A sudoku for iPhone and iPad that explains each technique before giving you the answer.",
+      "tags": ["iOS app", "Flutter", "Engine in C"],
+      "url": "/cc-sudoku/en/"
     }
   }
 ]
